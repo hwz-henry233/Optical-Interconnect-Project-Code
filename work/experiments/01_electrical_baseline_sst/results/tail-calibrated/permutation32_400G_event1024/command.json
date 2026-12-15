@@ -1,0 +1,15 @@
+[
+  "sst",
+  "/work/project-a-checkpoint-20261122/electrical_star.py",
+  "--",
+  "--rate",
+  "400",
+  "--event-bytes",
+  "1024",
+  "--latency",
+  "825",
+  "--trace",
+  "/work/project-a-checkpoint-20261122/results/tail-calibrated/permutation32_400G_event1024/traffic.csv",
+  "--out",
+  "/work/project-a-checkpoint-20261122/results/tail-calibrated/permutation32_400G_event1024"
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "k": 0,
+    "ocs_planes": 8,
+    "fixed_duplex_links": 0,
+    "ocs_endpoint_ports": 256,
+    "fixed_endpoint_ports": 0,
+    "unused_installed_ports": 0,
+    "pp_per_neighbor_Gbps": 0,
+    "dp_port_capacity_Gbps": 800,
+    "laser_electric_W": 24.50586072691909,
+    "txrx_full_connected_activity_W": 38.4,
+    "ocs_chip_W": 15.2,
+    "modeled_subtotal_W": 78.10586072691909,
+    "unresolved_auxiliary_W": null,
+    "system_total_W": null
+  },
+  {
+    "k": 1,
+    "ocs_planes": 6,
+    "fixed_duplex_links": 24,
+    "ocs_endpoint_ports": 192,
+    "fixed_endpoint_ports": 48,
+    "unused_installed_ports": 16,
+    "pp_per_neighbor_Gbps": 100,
+    "dp_port_capacity_Gbps": 600,
+    "laser_electric_W": 18.76157842892067,
+    "txrx_full_connected_activity_W": 36.0,
+    "ocs_chip_W": 11.399999999999999,
+    "modeled_subtotal_W": 66.16157842892068,
+    "unresolved_auxiliary_W": null,
+    "system_total_W": null
+  },
+  {
+    "k": 2,
+    "ocs_planes": 4,
+    "fixed_duplex_links": 48,
+    "ocs_endpoint_ports": 128,
+    "fixed_endpoint_ports": 96,
+    "unused_installed_ports": 32,
+    "pp_per_neighbor_Gbps": 200,
+    "dp_port_capacity_Gbps": 400,
+    "laser_electric_W": 13.017296130922258,
+    "txrx_full_connected_activity_W": 33.6,
+    "ocs_chip_W": 7.6,
+    "modeled_subtotal_W": 54.21729613092226,
+    "unresolved_auxiliary_W": null,
+    "system_total_W": null
+  }
+]

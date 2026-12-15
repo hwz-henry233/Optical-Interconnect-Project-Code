@@ -1,0 +1,4 @@
+id,name,type,rank,dst,bytes,duration_ns,deps
+0,PP,send,0,1,8388608,0.000000,-
+1,DP,send,0,4,8388608,0.000000,-
+2,compute,compute,0,-1,0,100000.000000,-

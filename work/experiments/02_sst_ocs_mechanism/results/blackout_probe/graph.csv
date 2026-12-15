@@ -1,0 +1,2 @@
+id,name,type,rank,dst,bytes,duration_ns,deps
+0,bulk,send,0,1,1048576,0.000000,-

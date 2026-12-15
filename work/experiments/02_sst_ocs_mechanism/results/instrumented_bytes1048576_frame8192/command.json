@@ -1,0 +1,13 @@
+[
+  "sst",
+  "/work/project-a-sst-optical-20261130/gated_network.py",
+  "--",
+  "--graph",
+  "/work/project-a-sst-optical-20261130/results/instrumented_bytes1048576_frame8192/graph.csv",
+  "--out",
+  "/work/project-a-sst-optical-20261130/results/instrumented_bytes1048576_frame8192",
+  "--frame",
+  "8192",
+  "--buffer",
+  "2MB"
+]

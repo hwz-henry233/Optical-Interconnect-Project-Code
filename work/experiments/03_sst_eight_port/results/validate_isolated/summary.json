@@ -1,0 +1,11 @@
+{
+  "tasks": 3,
+  "iteration_ns": 671191.68,
+  "send_bytes": 16777216,
+  "dependency_checks": "pass",
+  "serial_gpu_checks": "pass",
+  "mode": "isolated",
+  "PP_ns": 671191.68,
+  "DP_ns": 252871.04,
+  "status": "PASS"
+}

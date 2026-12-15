@@ -1,0 +1,4 @@
+WARNING: Building component "controller" with no links assigned.
+WARNING: Building component "coordinator" with no links assigned.
+Completed 1 tasks; iteration_ns=83989.120
+Simulation is complete, simulated time: 83.9891 us

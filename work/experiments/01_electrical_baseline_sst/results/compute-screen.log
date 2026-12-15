@@ -1,0 +1,2 @@
+CALCULON 400 {"total_time": 5.349090876621297, "proc_mem_tier1_cap_req": 54405118880.0, "dp_comm_exposed_time": 0.22166044199999999, "block_fw_pp_size": 21053440, "block_dp_size": 633289120}
+CALCULON 800 {"total_time": 5.230264973421297, "proc_mem_tier1_cap_req": 54405118880.0, "dp_comm_exposed_time": 0.110834846, "block_fw_pp_size": 21053440, "block_dp_size": 633289120}

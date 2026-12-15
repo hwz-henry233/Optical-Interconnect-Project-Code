@@ -1,0 +1,15 @@
+{
+  "Makefile": "f3a4aa5433adf35fb1e1841245b62cda6ae3cef7fdfd1263bf35e6e5c32f7b93",
+  "run_electrical.py": "5bc960373f6d69bf0d0b49b76ab95363f75caf3aeb3f988ef1e504eabe8b7886",
+  "electrical_matched.py": "90ee381d4b7f9acfd28eb29d3b8e55ca0d7fe9c0794da383bad5a1a2ebcadb01",
+  "plane.h": "b73b74d56f83920598f9b110d8b7a13ce33965309c76d2a7bc7ba6cd3d0ed0cf",
+  "summarize.py": "7cedb4678dde38f6659e329eefc26ff17a3bb699c2b37bf4e3c16ec914133d0d",
+  "workload.py": "3e6773ebb68b39580645a3d854881c5014a3941d7b1dca8221ea33c6811cefce",
+  "gate.cc": "578ddc3ae12b32533bc5949c11fdbcea1e7c1f2c0e7de44680699d51da532355",
+  "dag.cc": "5bb7d25623589dceee8848681e7ef3aefb723562725d4f952c13451ca6a41504",
+  "validate.py": "e6f964cb48b1d1a4cfa3163bd20b3c92abe059cee260e0348aebeedd5e44edf1",
+  "network.py": "aff13514e22bc3a5da4f89f7400ab5d2830bf397e77326f56c98d9e222be5987",
+  "validate64.py": "215cfd4658653ff6cd1198d37c27e7b5cd8f36cab4947ee9747d0d6334df66d0",
+  "optical_switch.cc": "f6a1b8a71e52ad1b4fae188980c6a9a7665a95b67fdc9a5ed81dd54491fb6d30",
+  "run_training.py": "c76373cadd5b4ba18b6eaddbce4e556da79bcf95a4906a6bbcf0c4442cd05d6f"
+}

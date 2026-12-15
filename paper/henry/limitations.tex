@@ -1,0 +1,21 @@
+% =====================================================================================
+\section{Limitations and Future Work}\label{sec:limits}
+% =====================================================================================
+\textbf{Design.} We consider only single-stage optical switches, because two MEMS stages exceed the \SI{3}{dB} DR8 budget; a multi-stage design would need custom optics.
+The \SI{10}{\micro s} SiPh switch already needs custom high-launch optics, and its driver power (2--30\,W per plane) is a scenario parameter without a published source.
+Our controllers are heuristics, not the MILP schedules of Flux or SWOT~\cite{flux,swot}, so better scheduling could improve the optical designs.
+
+\textbf{Simulation.} All slowdowns come from our own event-driven model.
+SST confirmed whole training iterations only for the electrical and fixed-fiber designs; for the switching designs it confirmed the drain-and-dark mechanism in separate tests, not full iterations.
+% src: 06 results/sst_spotcheck3.json; experiments/02
+Scale results rely on rail symmetry (TP\,=\,8 in the node, no cross-rail traffic), which MoE expert traffic would break, and we model no interference between jobs.
+The free choice of collective (Table~\ref{tab:ring}) was tested for GPT-3 175B only.
+Faster GPUs are modeled by dividing A100 compute times by $s$, not with per-generation compute models.
+Strong scaling at a fixed global batch raises the network share as $N$ grows; weak scaling would be kinder to every design.
+
+\textbf{Energy.} Node power is the DGX maximum rating, not a measured average. A lower average would raise $x^*$ and favor optics.
+The matched-power comparison assumes that electrical network power scales linearly with bandwidth.
+At 4,096--8,192 GPUs it is slightly generous to optics, because the MEMS design there draws 20.8\,W per GPU against 18.5\,W for the throttled Clos.
+% src: 07 results/scale_feasible_best.csv (net_w_per_gpu)
+
+\textbf{Next steps.} We see three: (i) a fixed rotating (Latin-square) circuit schedule for the MoE all-to-all, which would cover all seven peers without on-demand switching; (ii) a low-loss microsecond switch with more than 32 ports (Section~\ref{sec:sens2}); and (iii) validation of both switching controllers in SST and on hardware.

@@ -1,0 +1,34 @@
+{
+ "cases": 126,
+ "winner_counts": {
+  "isolation": 15,
+  "phase": 76,
+  "greedy": 35
+ },
+ "window_model": {
+  "cases": 168,
+  "verdict_agreement": 168,
+  "hidden_cases": 128,
+  "hidden_max_sim_penalty_ms": 7.8,
+  "exposed_cases": 38,
+  "median_rel_error": 0.14919653893695928,
+  "max_rel_error": 1.0
+ },
+ "greedy_worse_than_isolation": {
+  "cases": 46,
+  "taus": [
+   10,
+   100,
+   1000,
+   3000,
+   10000,
+   30000,
+   100000
+  ],
+  "max_excess_ms": 676.0000000000002
+ },
+ "steady_minus_first_iteration_greedy_ms": {
+  "max": 680.44,
+  "min": -1.25
+ }
+}

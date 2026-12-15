@@ -1,0 +1,4 @@
+k,ocs_planes,fixed_duplex_links,ocs_endpoint_ports,fixed_endpoint_ports,unused_installed_ports,pp_per_neighbor_Gbps,dp_port_capacity_Gbps,laser_electric_W,txrx_full_connected_activity_W,ocs_chip_W,modeled_subtotal_W,unresolved_auxiliary_W,system_total_W
+0,8,0,256,0,0,0,800,24.50586073,38.4,15.2,78.10586073,,
+1,6,24,192,48,16,100,600,18.76157843,36,11.4,66.16157843,,
+2,4,48,128,96,32,200,400,13.01729613,33.6,7.6,54.21729613,,

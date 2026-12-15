@@ -1,0 +1,18 @@
+16 cases
+ideal 8 0 1038.1 ms wall 3s
+electrical 8 0 1352.9 ms wall 18s
+static_k1 8 0 2181.6 ms wall 41s
+phase_q1 8 10000 2133.2 ms wall 65s
+shared_k0_preempt 8 1 1579.6 ms wall 165s
+shared_k0_preempt 8 10 1618.4 ms wall 177s
+shared_k0_preempt 8 100 1850.8 ms wall 151s
+isolated_k1 8 10 1651.7 ms wall 129s
+ideal 3 0 2768.3 ms wall 3s
+electrical 3 0 3076.4 ms wall 17s
+static_k1 3 0 3814.8 ms wall 40s
+phase_q1 3 10000 3790.8 ms wall 52s
+shared_k0_preempt 3 1 3246.8 ms wall 139s
+shared_k0_preempt 3 10 3297.7 ms wall 132s
+shared_k0_preempt 3 100 3547.4 ms wall 131s
+isolated_k1 3 10 3501.3 ms wall 111s
+MOE SWEEP COMPLETE

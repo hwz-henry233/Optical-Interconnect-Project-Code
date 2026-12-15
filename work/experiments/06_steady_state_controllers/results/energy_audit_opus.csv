@@ -1,0 +1,7 @@
+result,gpu,reported_slowdown_pct,energy_change_node_pct,energy_change_gpu_only_pct
+"128 H200, Llama-80B, 100 ms OCS",H200,5.31,-11.65,-21.84
+"512 H200, 10 ms OCS",H200,6.62,-10.55,-20.86
+"256 H200 MoE, 88.9% A2A on scale-out, 1 ms",H200,8.1,-9.31,-19.77
+"256 H200 MoE, 88.9% A2A on scale-out, 10 ms",H200,22.5,2.77,-9.08
+"512 B200, GPT-80B, 10 ms OCS",B200,2.49,-9.61,-17.19
+"2048 B200, 10 ms OCS",B200,11.22,-1.92,-10.14

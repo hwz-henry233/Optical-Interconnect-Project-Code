@@ -1,0 +1,19 @@
+regenerated et_def_pb2 from /opt/venv/lib/python3.10/site-packages/chakra/schema/protobuf/et_def.proto
+wrote 8 traces of 8388608 bytes to /work/project-a-controllers-20261130/astra_check/out/traces_8388608
+Unaware	ring	8388608	176515
+Unaware	halvingDoubling	8388608	153781
+Aware	ring	8388608	313225
+Aware	halvingDoubling	8388608	290497
+regenerated et_def_pb2 from /opt/venv/lib/python3.10/site-packages/chakra/schema/protobuf/et_def.proto
+wrote 8 traces of 79161140 bytes to /work/project-a-controllers-20261130/astra_check/out/traces_79161140
+Unaware	ring	79161140	1446084
+Unaware	halvingDoubling	79161140	1357002
+Aware	ring	79161140	2736254
+Aware	halvingDoubling	79161140	2647178
+regenerated et_def_pb2 from /opt/venv/lib/python3.10/site-packages/chakra/schema/protobuf/et_def.proto
+wrote 8 traces of 633289120 bytes to /work/project-a-controllers-20261130/astra_check/out/traces_633289120
+Unaware	ring	633289120	11386455
+Unaware	halvingDoubling	633289120	10777884
+Aware	ring	633289120	21707885
+Aware	halvingDoubling	633289120	21099320
+ASTRA_DONE

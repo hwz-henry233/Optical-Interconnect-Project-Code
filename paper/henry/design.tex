@@ -1,0 +1,117 @@
+% =====================================================================================
+\section{System Design and Architecture}\label{sec:design}
+% =====================================================================================
+The design replaces an 800\,Gb/s electrical scale-out fabric with a reconfigurable optical one.
+Its focus layer is the network: the topology, the lane allocation, and the policy that decides when lanes serve PP or DP traffic.
+Sections~\ref{sec:phys}--\ref{sec:sys} summarize the team design; Section~\ref{sec:tradeoffs} states the three trade-offs that this report tests.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.37\textwidth]{sch_physical}\hfill
+  \includegraphics[width=0.61\textwidth]{sch_network}
+  \caption{Left: physical layer. Each GPU's 800G DR8 module provides eight \SI{100}{Gb/s} lanes on parallel fiber pairs. Lane $p$ of every GPU on a rail attaches to OCS plane $p$; isolated designs wire $k$ lanes per direction as fixed PP fiber instead. Right: the network-layer designs on the same eight lanes. Shared lanes need an OCS that spans the whole rail; isolated PP needs one that spans a DP group, or none.}
+  \label{fig:arch}
+\end{figure*}
+
+\subsection{Physical layer}\label{sec:phys}
+Each GPU has one standard 800G DR8 module: eight \SI{100}{Gb/s} PAM4 lanes on eight parallel fiber pairs at \SI{1310}{nm}~\cite{ciscodr8}.
+There is no WDM channel plan. An OCS steers whole fibers, so the lane, not the wavelength, is the unit of switching, and each lane carries one circuit to one destination.
+We charge \SI{16}{W} per module (14--17\,W across vendors), about 20\,pJ/bit for transmit plus receive.
+The module tolerates \SI{3}{dB} of channel loss and launches $-2.9$ to $+4$\,dBm per lane~\cite{ciscodr8}; we use $+1$\,dBm and add \SI{1}{dB} of connector loss to each switched path.
+% src: sim/inputs/power_parameters.csv (dr8_module_power, dr8_max_insertion_loss, dr8_launch_power, connector_loss)
+
+The switch classes in Table~\ref{tab:switch} trade radix against speed.
+The thermo-optic silicon-photonic (SiPh) switch reconfigures in about \SI{10}{\micro s}~\cite{suzuki2020}, but it has only 32 ports and loses \SI{10.8}{dB}~\cite{suzuki2019}.
+With connectors it misses the DR8 budget by \SI{8.8}{dB} and needs custom high-launch optics, about \SI{10.6}{W} of extra laser power for a 32-GPU pod at 0.2 wall-plug efficiency.
+% src: 05 results/network_power_ledger.csv (extra_laser 10.6 W)
+A 3D MEMS switch fits the budget with no margin but switches in milliseconds~\cite{apollo}.
+Two MEMS stages would exceed the budget, so every design uses a single stage.
+
+\begin{table}[t]
+\caption{Optical switch classes (single stage, one switch per plane)}\label{tab:switch}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Switch & Ports & $\tau$ used & Loss & Fits DR8 (\SI{3}{dB})?\\
+\midrule
+SiPh thermo-optic~\cite{suzuki2019,suzuki2020} & 32 & \SI{10}{\micro s} & 10.8\,dB & no: custom optics\\
+3D MEMS (Palomar)~\cite{apollo} & 136 & \SI{10}{ms} & 2\,dB & yes, no margin\\
+Large MEMS / piezo~\cite{apollo} & 320--384 & \SI{50}{ms} & 1.5--3\,dB & marginal\\
+\bottomrule
+\end{tabular}
+% src: docs/design.md (switch table); power_parameters.csv; Apollo paper, OCS comparison table (320x320 MEMS, 384x384 piezo)
+\end{table}
+
+The electrical baseline gives each GPU one 800G port into 51.2\,Tb/s-class packet switches at \SI{17.1}{W} per port (548\,W typical for $32\times800$G~\cite{arista}), with two 800G modules per link.
+Latency is \SI{925}{ns} per switch traversal plus \SI{1650}{ns} per extra Clos tier.
+% src: docs/design.md (electrical baseline)
+
+\subsection{Network layer: topology, switching and control}\label{sec:net}
+\textbf{Topology.} All optical designs use the same eight lanes per GPU and differ only in what is switched (Table~\ref{tab:designs}).
+In \design{fixed fiber}, $k\in\{1,2\}$ lanes per PP direction go to the pipeline neighbor and the remaining $8-2k$ lanes are wired once to DP partners.
+\design{Isolated PP + switched DP} keeps the same PP fiber but switches the other lanes on demand within the DP group.
+\design{Phase-planned sharing} and \design{greedy sharing} route every lane through the OCS.
+
+\begin{table}[t]
+\caption{Designs compared, all on one DR8 module per GPU ($N$ GPUs, $d$ GPUs per DP group)}\label{tab:designs}
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Design & What moves & Ports/plane\\
+\midrule
+Electrical & packets; 1 or 2 Clos tiers & --\\
+Fixed fiber & nothing; $k$ PP lanes, DP wired once & none\\
+Isolated PP + switched DP & DP lanes, on demand & $d$\\
+Phase-planned sharing & $2q$ PP lanes, at phase boundaries & $N/8$\\
+Greedy sharing & any lane, on demand; PP preempts & $N/8$\\
+\bottomrule
+\end{tabular}
+% src: experiments/07_scale_and_models/README.md (designs table); repo names static_k, isolated_k, phase_q, shared_k0_preempt
+\end{table}
+
+\textbf{Switching.} Circuits are directed from a transmit lane to a receive port, so each plane carries a permutation.
+Reconfiguring a lane closes only that transmit and receive port. The fabric waits for frames already in flight to arrive (drain), then holds both ports dark for $\tau$, while other lanes and the fixed PP fiber keep working.
+Circuits are contention-free, so they need no switch buffers.
+
+\textbf{Greedy controller.} A lane whose circuit has no remaining demand is pointed at the source's oldest waiting destination.
+A flow with $R$ bytes left on $L$ lanes of rate $r$ gets an extra lane only if it then finishes sooner, even after paying $\tau$:
+\begin{equation}
+\tau + \frac{R - L r \tau}{(L+1)\,r} < \frac{R}{L\,r}.
+\label{eq:greedy}
+\end{equation}
+A PP transfer without a circuit may take a lane from a destination that holds at least two. Without this priority, PP messages wait behind DP traffic for up to 75--91\,ms.
+% src: experiments/04_decision_map/README.md (controller); sim/fabric.py
+
+\textbf{Phase-planned controller.} In the style of Opus~\cite{opus}, $2q$ of a GPU's PP lanes join the all-reduce as soon as its last pipeline send of the iteration is out, and return as soon as its last DP send is out.
+Switching happens only at PP$\leftrightarrow$DP boundaries and is issued as early as possible.
+
+\subsection{System layer}\label{sec:sys}
+Training is mapped rail by rail: TP\,=\,8 stays inside each 8-GPU node on NVLink, so GPU $i$ of every node exchanges PP and DP traffic only with GPU $i$ of other nodes, over rail $i$.
+Each stage runs the 1F1B schedule~\cite{megatron}, and each block's gradient bucket is all-reduced, by ring or halving-doubling (HD), as soon as its last backward pass ends.
+The two collectives stress the fabric differently: ring partners never change, whereas HD changes partner at every step.
+
+\subsection{Analytical trade-offs}\label{sec:tradeoffs}
+\textbf{Time: idle windows.} A phase-planned switch is free if $\tau$ fits in an interval in which the lanes are idle anyway (the team's window model).
+With a pipeline of $p$ stages, lanes move from PP to DP during the 1F1B drain, $\Wdown = (p-1)$ backward passes, and back during $\Wup$, the optimizer step plus the first stage's first forward pass.
+Let $G$ be the iteration time that phase planning saves over fixed fiber at small $\tau$.
+Phase planning wins if and only if
+\begin{equation}
+G > \max(0,\tau-\Wup) + \max(0,\tau-\Wdown),
+\label{eq:window}
+\end{equation}
+and the break-even $\tau^*$ solves (\ref{eq:window}) with equality.
+$\Wup$ and $\Wdown$ are compute times, so faster GPUs shrink them and move $\tau^*$ toward faster switches.
+
+\textbf{Energy: break-even slowdown.} Energy per iteration and GPU is $E = T(\Pnode + P_{\mathrm{net}})$.
+An optical fabric with slowdown $\Delta = T_{\mathrm{opt}}/T_{\mathrm{el}}-1$ saves energy only if $\Delta < x^*$, where
+\begin{equation}
+x^* = \frac{\Pel - \Popt}{\Pnode + \Popt}.
+\label{eq:xstar}
+\end{equation}
+$\Popt$ is small next to $\Pnode$, so $x^*$ is set mostly by how much electrical fabric the optics replaces.
+
+\textbf{Radix: who must reach whom.} A shared lane may need to reach any GPU on its rail, so each plane needs $N/8$ ports.
+With PP on fixed fiber, switched lanes carry only DP traffic, which stays within a DP group of $d = N/(8p)$ GPUs: $N/64$ for GPT-3 175B ($p=8$) and $N/256$ for Megatron-1T ($p=32$).
+Isolation thus shrinks the switch a design needs by a factor of $p$.

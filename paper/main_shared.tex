@@ -1,0 +1,43 @@
+\documentclass[conference,10pt,letterpaper]{IEEEtran}
+% Shared skeleton: the beginning and end that both reports use (shared/*.tex), with marked gaps for each author's own part.
+% To write your own report: copy this file, replace every \todoauthor box, and leave shared/*.tex unchanged
+% (or agree on the change with your partner, so both reports stay identical).
+\input{shared/preamble}
+
+\begin{document}
+\title{\papertitle}
+\author{\IEEEauthorblockN{Hongwei (Henry) Zhang and Gary Guan}
+\IEEEauthorblockA{ELEN E6488 Optical Interconnects, Columbia University\\Shared sections of the two project reports}}
+\maketitle
+
+\begin{abstract}
+\input{shared/abstract_opening}
+\textnormal{\textit{[Each author: add 3--5 sentences here with your own results.]}}
+\end{abstract}
+
+\input{shared/introduction}
+
+\todoauthor{Each author: contributions}{Start with ``The technical contributions of this report are:'' and list 3--5 bullets.
+For G.~Guan, the presentation suggests: (1) the three-layer 800G lane design; (2) the greedy and phase-planned controllers; (3) the calibration against SST, ASTRA-sim and Calculon; (4) the idle-window model; (5) the 32-GPU comparison.}
+
+\section{System Design and Architecture}
+\todoauthor{Each author, about 1.75 pages}{Physical, network and system layer, with your own part in depth and the rest in summary.}
+
+\section{Evaluation Methodology}
+\todoauthor{Each author, about 1.25 pages}{Simulator, workloads, baselines at matched bandwidth and power, metrics, calibration.}
+
+\section{Experimental Results and Analysis}
+\todoauthor{Each author, about 2.25 pages}{Baseline comparison, two-parameter sensitivity, and the mechanism behind each result.}
+
+\section{Limitations and Future Work}
+\todoauthor{Each author, about 0.5 page}{Assumptions behind your own results and the next experiments.}
+
+\input{shared/related_work}
+\input{shared/conclusion}
+
+\section*{Author Contributions}
+\todoauthor{Each author}{One or two sentences on who did what. Keep them consistent with ``Division of work'' in Section~\ref{sec:intro}.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{shared/refs}
+\end{document}

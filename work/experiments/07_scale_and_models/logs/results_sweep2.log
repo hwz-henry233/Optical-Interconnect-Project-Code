@@ -1,0 +1,6 @@
+397 cases to run
+gpt3_175b_tp8_pp8 2048 halv 3 isolated_k2 10 4962.6 ms wall 19s
+gpt3_175b_tp8_pp8 2048 halv 3 isolated_k2 10000 5070.0 ms wall 20s
+gpt3_175b_tp8_pp8 2048 halv 3 isolated_k1 50000 5171.6 ms wall 56s
+gpt3_175b_tp8_pp8 2048 halv 3 phase_q1 10 5015.6 ms wall 80s
+gpt3_175b_tp8_pp8 2048 halv 3 phase_q1 1000 5015.6 ms wall 87s

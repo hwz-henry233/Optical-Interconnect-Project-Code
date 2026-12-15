@@ -1,0 +1,20 @@
+{
+  "compute_executor_unchanged": true,
+  "workload_unchanged": true,
+  "source_sha256": {
+    "calibrate_gated.py": "d3d00fba3aa222ecee36afb89b843a80a21563d771c50e8fdb56e1dc7f075051",
+    "probe_blackout.py": "39dcffa35b94605a109bbb0028c4e7822aefb80d7813a3acf832d4ca54afab5f",
+    "plot_gate.py": "99fdb1963b643b3e98c01b4eb5d694542283af871250318eddf9dad9ee9246c9",
+    "Makefile": "f3a4aa5433adf35fb1e1841245b62cda6ae3cef7fdfd1263bf35e6e5c32f7b93",
+    "implement_gate.py": "e8609d9ac73a3b7a7f174e7504c76210bce5b491bdd5a1507160469744138f3f",
+    "plane.h": "b73b74d56f83920598f9b110d8b7a13ce33965309c76d2a7bc7ba6cd3d0ed0cf",
+    "workload.py": "3e6773ebb68b39580645a3d854881c5014a3941d7b1dca8221ea33c6811cefce",
+    "gate.cc": "578ddc3ae12b32533bc5949c11fdbcea1e7c1f2c0e7de44680699d51da532355",
+    "gated_network.py": "e297b558eb3409538ec32520821b52f95e905dc6722cf9be0ff1dd2bd540d7ff",
+    "dag.cc": "2404189c6c6f84d7708589f6b2f942e633146fe9e23ffc9b73c51e952f0ac2ce",
+    "network.py": "e866e5011f8ab53c3253d645a6d137ac5f147f53c99aee4b87406304546f8351",
+    "validate_gate.py": "08c272e5712536b5ba28201f29273ea0e0d50590ef5ec26287b65c16d9e5a5f8",
+    "optical_switch.cc": "f6a1b8a71e52ad1b4fae188980c6a9a7665a95b67fdc9a5ed81dd54491fb6d30",
+    "calibrate.py": "3f0de961ec4e1d0fb4253066537da60ca7dcc611eea39f813cfcca8ace37c29d"
+  }
+}

@@ -1,0 +1,5 @@
+% Shared first half of the abstract. Each author adds their own results after it.
+As GPUs get faster, the scale-out network shows up in LLM training time: for GPT-3 13B on 32 GPUs, exposed communication grows from 0.8\% of an iteration on A100-class GPUs to 13.4\% on B200-class GPUs.
+Optical circuit switches can move bandwidth to where the traffic is, but each reconfiguration darkens a lane for a switching time $\tau$.
+We design an 800G optical rail fabric in which each GPU's DR8 module feeds eight independently switched \SI{100}{Gb/s} lanes, and compare sharing every lane between pipeline-parallel (PP) and data-parallel (DP) traffic with keeping PP isolated on fixed fiber.
+An event-driven model, checked against SST, ASTRA-sim and Calculon, shows three regimes at 32 GPUs: greedy sharing for $\tau \le \SI{100}{\micro s}$, phase-planned sharing at 1--\SI{30}{ms}, and mostly fixed fiber at \SI{100}{ms}.

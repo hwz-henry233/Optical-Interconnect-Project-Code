@@ -1,0 +1,186 @@
+{
+ "node | SiPh thermo-optic (10 \u00b5s) | s=1": {
+  "min": -3.51,
+  "max": -3.35,
+  "saves_in": 6,
+  "of": 6,
+  "designs": [
+   "phase_q2",
+   "shared2_k0_preempt"
+  ]
+ },
+ "node | SiPh thermo-optic (10 \u00b5s) | s=3": {
+  "min": -2.33,
+  "max": -1.91,
+  "saves_in": 6,
+  "of": 6,
+  "designs": [
+   "phase_q2",
+   "shared2_k0_preempt"
+  ]
+ },
+ "node | SiPh thermo-optic (10 \u00b5s) | s=8": {
+  "min": -2.0,
+  "max": 0.58,
+  "saves_in": 5,
+  "of": 6,
+  "designs": [
+   "phase_q2",
+   "shared2_k0_preempt"
+  ]
+ },
+ "node | MEMS (10 ms) | s=1": {
+  "min": -3.23,
+  "max": -2.37,
+  "saves_in": 6,
+  "of": 6,
+  "designs": [
+   "phase_q2",
+   "static_k1",
+   "static_k2"
+  ]
+ },
+ "node | MEMS (10 ms) | s=3": {
+  "min": -1.86,
+  "max": 1.4,
+  "saves_in": 4,
+  "of": 6,
+  "designs": [
+   "phase_q1",
+   "phase_q2"
+  ]
+ },
+ "node | MEMS (10 ms) | s=8": {
+  "min": -0.12,
+  "max": 11.28,
+  "saves_in": 1,
+  "of": 6,
+  "designs": [
+   "phase_q1",
+   "phase_q2"
+  ]
+ },
+ "node | Slow MEMS/Polatis-class (30 ms) | s=1": {
+  "min": -3.23,
+  "max": -2.37,
+  "saves_in": 6,
+  "of": 6,
+  "designs": [
+   "phase_q2",
+   "static_k1",
+   "static_k2"
+  ]
+ },
+ "node | Slow MEMS/Polatis-class (30 ms) | s=3": {
+  "min": -1.45,
+  "max": 1.77,
+  "saves_in": 2,
+  "of": 6,
+  "designs": [
+   "phase_q1",
+   "phase_q2"
+  ]
+ },
+ "node | Slow MEMS/Polatis-class (30 ms) | s=8": {
+  "min": 2.96,
+  "max": 15.34,
+  "saves_in": 0,
+  "of": 6,
+  "designs": [
+   "phase_q1",
+   "phase_q2",
+   "static_k1"
+  ]
+ },
+ "gpu_only | SiPh thermo-optic (10 \u00b5s) | s=1": {
+  "min": -6.78,
+  "max": -6.65,
+  "saves_in": 6,
+  "of": 6,
+  "designs": [
+   "shared2_k0_preempt",
+   "static_k1"
+  ]
+ },
+ "gpu_only | SiPh thermo-optic (10 \u00b5s) | s=3": {
+  "min": -4.05,
+  "max": -3.65,
+  "saves_in": 6,
+  "of": 6,
+  "designs": [
+   "phase_q2",
+   "shared2_k0_preempt"
+  ]
+ },
+ "gpu_only | SiPh thermo-optic (10 \u00b5s) | s=8": {
+  "min": -3.21,
+  "max": -0.66,
+  "saves_in": 6,
+  "of": 6,
+  "designs": [
+   "phase_q2",
+   "shared2_k0_preempt"
+  ]
+ },
+ "gpu_only | MEMS (10 ms) | s=1": {
+  "min": -6.78,
+  "max": -5.6,
+  "saves_in": 6,
+  "of": 6,
+  "designs": [
+   "static_k1",
+   "static_k2"
+  ]
+ },
+ "gpu_only | MEMS (10 ms) | s=3": {
+  "min": -3.41,
+  "max": -0.2,
+  "saves_in": 6,
+  "of": 6,
+  "designs": [
+   "phase_q1",
+   "phase_q2"
+  ]
+ },
+ "gpu_only | MEMS (10 ms) | s=8": {
+  "min": -1.23,
+  "max": 10.04,
+  "saves_in": 1,
+  "of": 6,
+  "designs": [
+   "phase_q1",
+   "phase_q2"
+  ]
+ },
+ "gpu_only | Slow MEMS/Polatis-class (30 ms) | s=1": {
+  "min": -6.78,
+  "max": -5.6,
+  "saves_in": 6,
+  "of": 6,
+  "designs": [
+   "static_k1",
+   "static_k2"
+  ]
+ },
+ "gpu_only | Slow MEMS/Polatis-class (30 ms) | s=3": {
+  "min": -3.01,
+  "max": 0.16,
+  "saves_in": 5,
+  "of": 6,
+  "designs": [
+   "phase_q1",
+   "phase_q2"
+  ]
+ },
+ "gpu_only | Slow MEMS/Polatis-class (30 ms) | s=8": {
+  "min": 1.82,
+  "max": 14.06,
+  "saves_in": 0,
+  "of": 6,
+  "designs": [
+   "phase_q1",
+   "phase_q2",
+   "static_k1"
+  ]
+ }
+}

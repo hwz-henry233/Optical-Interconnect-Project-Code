@@ -1,0 +1,18 @@
+{
+  "tasks": 20000,
+  "iteration_ns": 5398158894.92,
+  "send_bytes": 370810949120,
+  "dependency_checks": "pass",
+  "serial_gpu_checks": "pass",
+  "algorithm": "ring",
+  "mode": "isolated",
+  "ports_per_GPU": 8,
+  "port_Gbps": 100,
+  "buffer_per_queue_bytes": 65536,
+  "configured_queue_bytes_per_GPU": 3145728,
+  "frame_bytes": 65536,
+  "hold_ns": 1000000,
+  "recovery_ns": 100000,
+  "graph_sha256": "a304889a0da35883330eeac39b235ab6aa024431ab2e237280ee01507de12521",
+  "wall_seconds": 175.30231149599422
+}

@@ -1,0 +1,34 @@
+% ===== SHARED: Introduction (identical in both papers) =====
+\section{Introduction and Problem Formulation}\label{sec:intro}
+Large language model (LLM) training combines tensor (TP), pipeline (PP) and data parallelism (DP)~\cite{megatron}.
+TP usually stays inside a node on NVLink, so the scale-out network carries two kinds of traffic: PP activations and gradients between neighboring pipeline stages, and the DP all-reduce of gradients among model replicas.
+Optical circuit switches (OCS) are an attractive replacement for electrical packet switches in this network. They remove the packet switch and its transceivers, and their circuits can be re-pointed to follow the traffic~\cite{tpuv4,apollo,sipml}.
+
+\suppressfloats[t] % keep the figure out of the column that holds the abstract
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\columnwidth]{motivation}
+  % src: experiments/04_decision_map/results/exposed_communication.csv (m = 16)
+  \caption{Exposed communication (iteration time minus compute-only time) for GPT-3 13B, PP\,=\,4\,$\times$\,DP\,=\,8, 16 microbatches. Compute shrinks with GPU speed while network time does not.}
+  \label{fig:motivation}
+\end{figure}
+
+\textbf{The bottleneck.} The network matters only when it is exposed, that is, when GPUs wait for it.
+Fig.~\ref{fig:motivation} holds an 800\,Gb/s-per-GPU electrical fabric fixed and makes the GPUs faster.
+On A100-class GPUs, communication adds 42\,ms (0.8\%) to a 5.18\,s iteration; on B200-class GPUs it is 13.4\% of the iteration.
+% src: exposed_communication.csv: 42.3 ms, 0.82 %, 13.36 %; static 2.49 / 8.08 / 21.19 %
+Fixed optical wiring is worse at every speed (2.5\% to 21.2\%), because fixed fibers cannot move bandwidth to where the traffic is.
+A reconfigurable OCS can, but every reconfiguration holds a lane dark for the switching time $\tau$, which ranges from about \SI{10}{\micro s} for thermo-optic silicon photonics~\cite{suzuki2020} to milliseconds for 3D MEMS~\cite{apollo}.
+
+\textbf{The open design choice.} Recent optical fabrics for training make opposite choices for PP traffic.
+Opus time-multiplexes PP with other traffic on shared photonic rails~\cite{opus}; ACOS keeps the pipeline on a static linear topology~\cite{acos}.
+To our knowledge, neither compares the two choices on the same hardware.
+We therefore ask two questions:
+\begin{itemize}
+  \item[\textbf{Q1}] When does adapting DP connectivity with an OCS gain more than its reconfigurations cost?
+  \item[\textbf{Q2}] When does keeping PP physically isolated on fixed fiber improve that trade-off?
+\end{itemize}
+
+\textbf{Division of work.} This is a joint project of Hongwei (Henry) Zhang and Gary Guan, and each of us reports it with emphasis on our own part.
+G.~Guan covers the three-layer design, the controllers, the calibration, the idle-window model and the 32-GPU comparison.
+H.~Zhang covers the energy analysis, the two sensitivity studies, scaling to 8,192 GPUs, mixture-of-experts (MoE) traffic, and the limitations.

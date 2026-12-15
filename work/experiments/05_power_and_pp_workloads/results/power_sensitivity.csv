@@ -1,0 +1,11 @@
+parameter,setting,value,electrical_W,siph_shared_W,network_saving_pct,energy_vs_electrical
+dr8_module_power,low,14.0,1444.0,553.8,61.6,0.9718
+dr8_module_power,high,17.0,1636.0,649.8,60.3,0.9691
+electrical_switch_32x800G,low,400.0,1424.0,617.8,56.6,0.9743
+electrical_switch_32x800G,high,700.0,1724.0,617.8,64.2,0.9657
+siph_driver_overhead,low,2.0,1572.0,553.8,64.8,0.9681
+siph_driver_overhead,high,30.0,1572.0,777.8,50.5,0.9748
+laser_wallplug_efficiency,low,0.1,1572.0,628.4,60.0,0.9704
+laser_wallplug_efficiency,high,0.3,1572.0,614.3,60.9,0.9699
+connector_loss,low,0.5,1572.0,616.5,60.8,0.97
+connector_loss,high,1.5,1572.0,619.3,60.6,0.9701

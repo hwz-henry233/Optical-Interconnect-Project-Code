@@ -1,0 +1,12 @@
+% ===== SHARED: Conclusion and reproducibility (identical in both papers) =====
+\section{Conclusion}\label{sec:concl}
+We compared sharing and isolating pipeline links on one 800G optical rail fabric.
+
+\textbf{Q1.} Adapting DP connectivity pays when switching takes about \SI{100}{\micro s} or less, where the best optical design stays within 2.2\% of an electrical switch of the same bandwidth. It also pays up to tens of milliseconds if switches are planned at PP$\leftrightarrow$DP boundaries, at a cost that grows with GPU speed. A closed-form window model predicts where phase planning loses to isolation in all 168 cases.
+
+\textbf{Q2.} Isolating PP on fixed fiber pays in two situations. The first is slow switching, where not switching at all is usually best. The second is scale, where no fast switch spans a whole rail. With halving-doubling all-reduce at 1,024--2,048 H100-class GPUs, isolation keeps a 32-port \SI{10}{\micro s} switch usable and costs 1.2\% to 1.4\% in iteration time while using 5.6--5.9\% less energy than an electrical rail Clos. With ring all-reduce, whose partners never change, phase-planned sharing is competitive up to 2,048 GPUs; at 4,096--8,192 GPUs, fixed fiber without any switch is the best optical design we tested for GPT-3 175B.
+
+Two limits apply. Energy savings require the slowdown to stay below a break-even value that grows with the electrical fabric being replaced (1.6\%, 5.4\% and 13.4\% for 1, 2 and 3 tiers on B200-class nodes). For MoE all-to-all traffic, every optical design we tested was slower, and the packet switch should stay.
+
+\textbf{Reproducibility.} Simulation configurations, scripts, raw per-run results and figure scripts are in the project repository, \repourl, under \texttt{work/} (one folder per experiment, each with a README); the ring runs at 2,048--8,192 GPUs are under \texttt{paper/data/}.
+The Python sweeps need only Python~3 and matplotlib; the SST, ASTRA-sim and Calculon checks run in the course Docker image.

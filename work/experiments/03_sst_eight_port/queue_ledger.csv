@@ -1,0 +1,5 @@
+configuration,ports_per_GPU,rate_per_port_Gbps,NIC_queues_per_GPU,adapter_or_switch_queues_per_GPU,bytes_per_queue,total_bytes_per_GPU
+static,8,100,16,32,65536,3145728
+isolated,8,100,16,32,65536,3145728
+reservation,8,100,16,32,65536,3145728
+electrical,1,800,2,2,786432,3145728

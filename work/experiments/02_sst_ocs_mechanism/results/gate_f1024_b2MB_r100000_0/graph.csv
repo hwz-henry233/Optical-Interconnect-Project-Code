@@ -1,0 +1,7 @@
+id,name,type,rank,dst,bytes,duration_ns,deps
+0,old_0,send,0,1,8388608,0.000000,-
+1,old_1,send,1,0,8388608,0.000000,-
+2,old_2,send,2,3,8388608,0.000000,-
+3,old_3,send,3,2,8388608,0.000000,-
+4,unaffected,send,4,5,67108864,0.000000,-
+5,compute,compute,6,-1,0,500000.000000,-

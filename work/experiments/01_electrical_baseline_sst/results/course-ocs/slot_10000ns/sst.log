@@ -1,0 +1,3 @@
+[ocs_network] 8 servers, one OCS, link 100Gb/s, latency 50ns, schedule /work/project-a-checkpoint-20261122/results/course-ocs/slot_10000ns/schedule.csv
+WARNING: Building component "ocs_controller" with no links assigned.
+Simulation is complete, simulated time: 63.8688 us

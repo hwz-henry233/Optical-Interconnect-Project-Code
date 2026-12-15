@@ -1,0 +1,3 @@
+1 cases to run
+megatron_1t_tp8_pp32 8192 halv 3 isolated_k1 10 12934.0 ms wall 101s
+SWEEP COMPLETE

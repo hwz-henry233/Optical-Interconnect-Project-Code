@@ -1,0 +1,13 @@
+[
+  "sst",
+  "/work/project-a-eight-port-20261130/electrical_matched.py",
+  "--",
+  "--graph",
+  "/work/project-a-eight-port-20261130/results/training_halving_doubling_electrical/graph.csv",
+  "--out",
+  "/work/project-a-eight-port-20261130/results/training_halving_doubling_electrical",
+  "--rate",
+  "800",
+  "--event-bytes",
+  "65536"
+]

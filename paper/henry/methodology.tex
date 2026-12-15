@@ -1,0 +1,55 @@
+% =====================================================================================
+\section{Evaluation Methodology}\label{sec:method}
+% =====================================================================================
+\textbf{Simulator.} The sweeps need more than 800 runs of two training iterations each, too many for packet-level simulation, so we use our own event-driven fabric model (\texttt{work/sim/}).
+% src: 576 (06) + 245 (07) + 16 (08) = 837 runs
+It moves \SI{256}{KiB} frames. A source round-robins frames among its ready flows, and frames contend first-in-first-out for the destination port.
+The optical model adds lanes, planes, drain-and-dark reconfiguration and both controllers of Section~\ref{sec:net}.
+% src: sim/fabric.py (frame=262144)
+For 256--8,192 GPUs, \texttt{sim/rail.py} simulates one rail of $N/8$ GPUs. With TP inside the node and no cross-rail traffic, all eight rails carry identical traffic at identical times, so one rail gives the cluster's iteration time.
+
+\textbf{Workloads.} Per-block compute times come from Calculon~\cite{calculon} (A100 system, 800\,Gb/s scale-out port) and are divided by $s = 1, 3, 8$ to model A100-, H100- and B200-class GPUs.
+\begin{itemize}
+  \item \emph{GPT-3 13B}~\cite{gpt3} on 32 GPUs: 40 blocks, sequence length 2,048, PP\,=\,4\,$\times$\,DP\,=\,8, global batch 128 (16 microbatches), 1F1B, full recompute. Variants: PP\,=\,8\,$\times$\,DP\,=\,4, and interleaved 1F1B with 2 model chunks.
+  \item \emph{GPT-3 175B} (TP\,8\,$\times$\,PP\,8, global batch 1,536) at 256--8,192 GPUs and \emph{Megatron-1T} (TP\,8\,$\times$\,PP\,32, global batch 3,072) at 2,048--8,192 GPUs, both under strong scaling.
+  \item \emph{MoE}: the 13B backbone with 8 experts, top-2 routing and one expert per GPU~\cite{deepspeedmoe}. Each block runs four all-to-alls per microbatch, each sending 5.3\,MB to each of 7 peers.
+\end{itemize}
+% src: 01 configs/model.json, execution.json; 07 README (workloads); 08 README
+
+\textbf{Baselines and parameters.} The electrical baseline is a single 32-port 800G switch at 32 GPUs and, at scale, a rail-optimized nonblocking Clos of 64-port switches (1 tier for rails of up to 64 GPUs, 2 tiers up to 2,048).
+At 32 GPUs we sweep seven switching times from \SI{10}{\micro s} to \SI{100}{ms}, both collectives, three GPU classes and three pipeline schedules. The 576 runs reduce to 126 cases by taking the best design of each family.
+At scale, each design gets the fastest real switch whose radix fits (Table~\ref{tab:switch}), in 245 runs that include a sweep giving every design every $\tau$; 28 further runs extend ring all-reduce to 2,048--8,192 GPUs.
+% src: 06 sweep_steady_manifest / steady_all.jsonl (576), steady_winners.csv (126); 07 README (245 runs)
+For the matched-power comparison we throttle the electrical Clos to the rate that about \SI{18.5}{W} per GPU buys if its power scales linearly with bandwidth: 300\,Gb/s with one tier and 128\,Gb/s with two.
+
+\textbf{Metrics.} The primary metric is steady-state iteration time: the finish time of iteration 2 minus that of iteration 1 in one run. Three-iteration runs agree to \SI{0.01}{ms}.
+A single iteration would hide the cost of switching shared lanes back to PP, by up to 680\,ms for greedy sharing at \SI{10}{ms}.
+% src: 06 steady_summary.json (steady_minus_first_iteration_greedy_ms max 680.44)
+The secondary metric is energy per iteration. $\Pnode$ is the DGX maximum rating divided by 8: 812.5\,W (A100-class)~\cite{dgxa100}, 1,275\,W (H100-class)~\cite{dgxh100} and 1,787.5\,W (B200-class)~\cite{dgxb200}.
+Optical network power is one module plus each switched lane's share of switch power, 16--22\,W per GPU. The electrical network draws 49.1\,W per GPU with one tier and 115.4\,W with two.
+
+\begin{table}[t]
+\caption{Calibration of our event-driven model}\label{tab:calib}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llrrr@{}}
+\toprule
+Reference & Case & Reference & Ours & Diff.\\
+\midrule
+SST 16.0 & electrical, PP\,=\,4 ring, B200 & 744.92\,ms & 744.87\,ms & $-0.008$\%\\
+SST 16.0 & electrical, PP\,=\,8 HD, B200 & 714.07\,ms & 713.96\,ms & $-0.015$\%\\
+SST 16.0 & fixed fiber, PP\,=\,4 ring, B200 & 960.05\,ms & 960.24\,ms & $+0.020$\%\\
+ASTRA-sim & 633\,MB ring all-reduce, 8 NPUs & 11.39\,ms & 11.10\,ms & $-2.6$\%\\
+ASTRA-sim & 633\,MB halving-doubling & 10.78\,ms & 11.09\,ms & $+2.9$\%\\
+Calculon & GPT-3 175B, 1,024 A100 & 26.76\,s & 26.81\,s & $+0.17$\%\\
+Calculon & Megatron-1T, 2,048 A100 & 122.65\,s & 122.70\,s & $+0.04$\%\\
+\bottomrule
+\end{tabular}}
+% src: 06 results/sst_spotcheck3.json; 06 README (astra_check: 11386.5/11095.5, 10777.9/11088.1 us); 07 results/calculon_crosscheck.csv
+\end{table}
+
+\textbf{Calibration and checks.} Table~\ref{tab:calib} compares the model with the three course tools.
+It agrees with SST~\cite{sst} within 0.02\% on two-iteration training graphs for the electrical switch and for fixed fiber, with ASTRA-sim's congestion-unaware backend~\cite{astrasim2} within 3\% on a single all-reduce, and with Calculon's own iteration time within 0.2\%.
+For the largest runs we merge 4 blocks (175B) or 2 blocks (1T) into one task and use \SI{4}{MiB} frames; at 1,024 GPUs this changes iteration time by 0.14--0.17\% (0.5\% for fixed fiber).
+Every run passes byte-conservation, dependency and serial-GPU checks.
+% src: 07 results/convergence.csv; 06 README (phase controller invariants)

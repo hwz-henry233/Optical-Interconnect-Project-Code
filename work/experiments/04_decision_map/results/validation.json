@@ -1,0 +1,80 @@
+[
+ {
+  "check": "static_k1_hd_200G_per_step",
+  "got_ns": 4698220.479999992,
+  "expected_ns": 4698220.4799999995,
+  "error_percent": -1.5543122344752192e-13,
+  "tolerance_percent": 0.05,
+  "status": "pass",
+  "note": ""
+ },
+ {
+  "check": "dynamic_k1_hd_tau0_reaches_600G",
+  "got_ns": 1636378.560000001,
+  "expected_ns": 1566473.4933333334,
+  "error_percent": 4.462575777003108,
+  "tolerance_percent": 5.0,
+  "status": "pass",
+  "note": "224 lane reconfigurations; excess = drain of in-flight 256 KiB frames (21 us each) at 6 step changes"
+ },
+ {
+  "check": "dynamic_k1_hd_huge_tau_equals_static",
+  "got_ns": 4698220.479999992,
+  "expected_ns": 4698220.4799999995,
+  "error_percent": -1.5543122344752192e-13,
+  "tolerance_percent": 1e-06,
+  "status": "pass",
+  "note": "0 reconfigurations"
+ },
+ {
+  "check": "fixed_pp_unaffected_by_dp_reconfiguration",
+  "got_ns": 1684375.2000000011,
+  "expected_ns": 1684375.2,
+  "error_percent": 6.661338147750939e-14,
+  "tolerance_percent": 1e-06,
+  "status": "pass",
+  "note": "224 DP reconfigurations on the same GPU during the transfer"
+ },
+ {
+  "check": "shared_k0_idle_pp_no_slower_than_one_lane",
+  "got_ns": 309815.2,
+  "single_lane_ns": 1684375.2,
+  "status": "pass",
+  "note": "7 idle lanes joined the PP transfer"
+ },
+ {
+  "check": "shared_k0_dp_borrows_idle_pp_lane",
+  "status": "pass"
+ },
+ {
+  "check": "shared_k0_pp_pays_interruption",
+  "got_ns": 19395773.759999663,
+  "lower_bound_ns": 1784375.2,
+  "status": "pass"
+ },
+ {
+  "check": "shared_k0_preempt_pp_waits_drain_plus_tau",
+  "got_ns": 1786250.560000002,
+  "lower_ns": 1784375.2,
+  "upper_ns": 1805446.72,
+  "status": "pass"
+ },
+ {
+  "check": "electrical_isolated_transfer",
+  "got_ns": 1580.3600000000004,
+  "expected_ns": 1580.3600000000001,
+  "error_percent": 2.220446049250313e-14,
+  "tolerance_percent": 1e-06,
+  "status": "pass",
+  "note": ""
+ },
+ {
+  "check": "electrical_ring_allreduce",
+  "got_ns": 1187355.1199999978,
+  "expected_ns": 1187355.12,
+  "error_percent": -1.9984014443252818e-13,
+  "tolerance_percent": 0.5,
+  "status": "pass",
+  "note": ""
+ }
+]

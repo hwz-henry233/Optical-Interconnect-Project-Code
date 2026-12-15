@@ -1,0 +1,17 @@
+ComponentName,StatisticName,StatisticSubId,StatisticType,SimTime,Rank,Sum.u64,SumSQ.u64,Count.u64,Min.u64,Max.u64
+rtr0,send_bit_count,port0,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr0,send_bit_count,port1,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr1,send_bit_count,port0,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr1,send_bit_count,port1,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr2,send_bit_count,port0,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr2,send_bit_count,port1,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr3,send_bit_count,port0,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr3,send_bit_count,port1,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr4,send_bit_count,port0,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr4,send_bit_count,port1,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr5,send_bit_count,port0,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr5,send_bit_count,port1,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr6,send_bit_count,port0,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr6,send_bit_count,port1,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr7,send_bit_count,port0,Accumulator,33868806,0,1996288,23774420992,168,9184,12000
+rtr7,send_bit_count,port1,Accumulator,33868806,0,1996288,23774420992,168,9184,12000

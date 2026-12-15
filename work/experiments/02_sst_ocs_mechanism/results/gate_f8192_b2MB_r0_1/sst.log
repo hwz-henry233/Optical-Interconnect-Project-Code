@@ -1,0 +1,4 @@
+WARNING: Building component "gate" with no links assigned.
+WARNING: Building component "coordinator" with no links assigned.
+Completed 10 tasks; iteration_ns=5368812.160
+Simulation is complete, simulated time: 5.36881 ms

@@ -1,0 +1,27 @@
+% Shared preamble: both papers \input this file, so notation and packages stay identical.
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,array}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage{textcomp}
+\usepackage{cite}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+% Same micro sign with pdfLaTeX (Overleaf) and Tectonic/XeTeX.
+\DeclareSIPrefix{\micro}{\text{\textmu}}{-6}
+
+% ---- notation -------------------------------------------------------------------
+\newcommand{\Wup}{W_{\mathrm{up}}}
+\newcommand{\Wdown}{W_{\mathrm{down}}}
+\newcommand{\Pnode}{P_{\mathrm{node}}}
+\newcommand{\Pel}{P_{\mathrm{net,el}}}
+\newcommand{\Popt}{P_{\mathrm{net,opt}}}
+\newcommand{\design}[1]{\textsc{#1}}
+\newcommand{\repourl}{\url{https://github.com/hwz-henry233/Optical-Interconnect-Project-Code}}
+% Visible marker for text an author still has to write.
+\newcommand{\todoauthor}[2]{\par\smallskip\noindent\fcolorbox{gray}{gray!8}{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule}{\footnotesize\textbf{[#1]} #2}}\par\smallskip}
+\newcommand{\papertitle}{When Do Reconfigurable Optical Circuits Pay Off\\for LLM Training, and When Should\\Pipeline Links Stay Fixed?}

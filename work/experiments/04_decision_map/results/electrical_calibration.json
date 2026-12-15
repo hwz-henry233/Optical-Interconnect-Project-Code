@@ -1,0 +1,66 @@
+[
+ {
+  "algorithm": "ring",
+  "rate_Gbps": 400,
+  "frame": 32768,
+  "python_s": 5.286298611134644,
+  "sst_s": 5.28641858924,
+  "error_percent": -0.0022695536369465863
+ },
+ {
+  "algorithm": "ring",
+  "rate_Gbps": 400,
+  "frame": 262144,
+  "python_s": 5.28629467914385,
+  "sst_s": 5.28641858924,
+  "error_percent": -0.002343932741200039
+ },
+ {
+  "algorithm": "ring",
+  "rate_Gbps": 800,
+  "frame": 32768,
+  "python_s": 5.203651748586632,
+  "sst_s": 5.20328311804,
+  "error_percent": 0.007084575993054898
+ },
+ {
+  "algorithm": "ring",
+  "rate_Gbps": 800,
+  "frame": 262144,
+  "python_s": 5.203564257952656,
+  "sst_s": 5.20328311804,
+  "error_percent": 0.0054031254167474785
+ },
+ {
+  "algorithm": "halving_doubling",
+  "rate_Gbps": 400,
+  "frame": 32768,
+  "python_s": 5.22387897279447,
+  "sst_s": 5.22389078588,
+  "error_percent": -0.00022613576765584398
+ },
+ {
+  "algorithm": "halving_doubling",
+  "rate_Gbps": 400,
+  "frame": 262144,
+  "python_s": 5.2239064982247205,
+  "sst_s": 5.22389078588,
+  "error_percent": 0.0003007785837061405
+ },
+ {
+  "algorithm": "halving_doubling",
+  "rate_Gbps": 800,
+  "frame": 32768,
+  "python_s": 5.17623415900155,
+  "sst_s": 5.17605721828,
+  "error_percent": 0.00341844601183805
+ },
+ {
+  "algorithm": "halving_doubling",
+  "rate_Gbps": 800,
+  "frame": 262144,
+  "python_s": 5.176199752566985,
+  "sst_s": 5.17605721828,
+  "error_percent": 0.002753723171400324
+ }
+]

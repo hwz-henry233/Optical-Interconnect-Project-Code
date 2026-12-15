@@ -1,0 +1,2 @@
+flow_id,src,dst,size_bytes,start_ns,finish_ns,fct_ns,received_packets,expected_packets,complete
+0,0,1,1048576,1000,85812.6,84812.6,1024,1024,1

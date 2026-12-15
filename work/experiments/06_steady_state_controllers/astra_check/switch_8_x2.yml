@@ -1,0 +1,4 @@
+topology: [ Switch ]
+npus_count: [ 8 ]
+bandwidth: [ 200.0 ]  # GB/s: 2x, to test duplex accounting
+latency: [ 925.0 ]    # ns, same electrical path latency as the Python and SST models

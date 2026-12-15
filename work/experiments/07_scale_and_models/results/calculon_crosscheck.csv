@@ -1,0 +1,5 @@
+model,N,design,simulated_s,calculon_s,diff_pct
+gpt3_175b_tp8_pp8,1024,ideal,26.7036,26.7615,-0.22
+gpt3_175b_tp8_pp8,1024,electrical,26.8058,26.7615,0.17
+megatron_1t_tp8_pp32,2048,ideal,122.469,122.646,-0.14
+megatron_1t_tp8_pp32,2048,electrical,122.7006,122.646,0.04

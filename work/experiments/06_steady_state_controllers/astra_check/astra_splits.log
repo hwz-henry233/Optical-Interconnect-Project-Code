@@ -1,0 +1,5 @@
+Aware	ring	633289120	splits=16	22098208
+Aware	halvingDoubling	633289120	splits=16	21266720
+Aware	ring	633289120	splits=64	23712975
+Aware	halvingDoubling	633289120	splits=64	22143095
+ASTRA_DONE

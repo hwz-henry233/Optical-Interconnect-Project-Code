@@ -1,0 +1,19 @@
+parameter,nominal,low,high,unit,status,source,note
+dr8_module_power,16,14,17,W per 800G DR8 OSFP module,vendor max,https://img-en.fs.com/file/datasheet/800g-osfp-dr8-datasheet.pdf ; https://cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/osfp-800g-transceiver-modules-ds.html ; https://lightwaveonline.com/optical-tech/transmission/article/14289317/innolight-technology-800g-osfp-dr8-optical-transceiver,FS max 16 W; Cisco max 17 W; InnoLight <14 W. Same module class on both fabrics
+dr8_breakout,8,,,x 100G lanes per module,vendor,https://cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/osfp-800g-transceiver-modules-ds.html,One DR8 per GPU supplies its eight 100 Gb/s optical lanes (8x100G breakout)
+dr8_max_insertion_loss,3,,,dB,vendor,https://cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/osfp-800g-transceiver-modules-ds.pdf,Channel loss the standard module tolerates
+connector_loss,1,0.5,1.5,dB per switched path,scenario,Project assumption,Two extra mated connectors at the switch
+electrical_switch_32x800G,548,400,700,W,vendor anchor (typical at 50% load),https://www.arista.com/assets/data/pdf/Datasheets/7060X5-Datasheet.pdf,Excludes transceivers; carried from ../project-a-checkpoint-20261122/physical_parameters.csv
+mems_ocs_power_136port,108,,,W max per 136x136 switch,published,https://datacenterdynamics.com/en/analysis/mission-apollo-behind-googles-optical-circuit-switching-revolution-mag,Google Palomar; scaled by port count to 32 ports = 25.4 W per plane (assumption)
+mems_ocs_loss,2,,,dB worst case,published,https://www.molex.com/en-us/blog/the-rise-of-optical-switching-data-center-optical-interconnects,Google OCS worst-case insertion loss
+mems_switching,10000,1000,25000,us,published order of magnitude,https://arxiv.org/pdf/2208.10041.pdf,Apollo/Palomar: millisecond-scale 3D MEMS; tau = 10 ms used
+siph_to_loss,10.8,,,dB average fiber-to-fiber,measured,https://opg.optica.org/jlt/abstract.cfm?uri=jlt-37-1-116,Suzuki et al. 32x32 thermo-optic PILOSS (already in project ledger)
+siph_to_chip_power,1.9,,,W per 32x32 plane,measured,https://opg.optica.org/jlt/abstract.cfm?uri=jlt-37-1-116,On-chip heaters only
+siph_to_switching,10,5,30,us,published,https://typeset.io/pdf/low-loss-low-crosstalk-and-large-scale-optical-switch-based-54vopkcf53.pdf,Suzuki et al. JLT 2020: thermo-optic gives ~10 us or faster; tau = 10 us used
+siph_driver_overhead,10,2,30,W per plane,scenario (unsourced),Project assumption,DACs/drivers/controller for 32x32 heater array; swept
+laser_wallplug_efficiency,0.2,0.1,0.3,ratio,scenario,../project-a-checkpoint-20261122/physical_parameters.csv,Used only for extra launch power to close the SiPh loss gap
+dr8_launch_power,1,-2.9,4,dBm per lane average,vendor range,https://cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/osfp-800g-transceiver-modules-ds.pdf,Nominal +1 dBm inside the -2.9 to +4 dBm specification
+cpo_optics_reduction,0.65,0.5,0.71,fraction of optics power removed,vendor claim,https://www.theregister.com/2025/11/22/cpo_ai_nvidia_broadcom/,Broadcom 65%; NVIDIA 3.5x (=71%). Applied equally to both fabrics in the CPO scenario
+gpu_power_s1,400,,,W (A100 SXM TDP),vendor,https://jingchaozhang.github.io/H100-white-paper,s = 1
+gpu_power_s3,700,,,W (H100 SXM TDP),vendor,https://jingchaozhang.github.io/H100-white-paper,s = 3
+gpu_power_s8,1000,,,W (B200 TDP),published,https://www.fibermall.com/blog/?p=7623,s = 8; B200 dense FP16 ~7x A100 at 2.5x power

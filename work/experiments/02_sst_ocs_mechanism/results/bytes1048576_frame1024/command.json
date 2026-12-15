@@ -1,0 +1,11 @@
+[
+  "sst",
+  "/work/project-a-sst-optical-20261130/network.py",
+  "--",
+  "--graph",
+  "/work/project-a-sst-optical-20261130/results/bytes1048576_frame1024/graph.csv",
+  "--out",
+  "/work/project-a-sst-optical-20261130/results/bytes1048576_frame1024",
+  "--frame",
+  "1024"
+]

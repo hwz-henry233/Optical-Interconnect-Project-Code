@@ -1,0 +1,1 @@
+g++ -std=c++17  -std=c++17 -fexcess-precision=fast -fPIC -DHAVE_CONFIG_H -I/opt/sst/core/include -I/opt/sst/elements/include -shared -fno-common -Wl,-undefined -Wl,dynamic_lookup -o libproject_a_dag.so dag.cc

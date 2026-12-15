@@ -1,0 +1,10 @@
+{
+  "tasks": 2,
+  "iteration_ns": 300.0,
+  "send_bytes": 0,
+  "dependency_checks": "pass",
+  "serial_gpu_checks": "pass",
+  "wall_seconds": 0.2199924579999788,
+  "analytical_ns": 300,
+  "error_percent": 0.0
+}

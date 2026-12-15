@@ -1,0 +1,64 @@
+{
+ "formula": "tau* = (c / r) * (1/L0 - 1/L1): time saved on one halving-doubling step of chunk c by growing from L0 to L1 lanes of rate r",
+ "inputs": {
+  "bucket_bytes": 633289120,
+  "lane_rate_Gbps": 100,
+  "L0": 2,
+  "L1": 6
+ },
+ "analytic_per_step": {
+  "chunk_317MB_ms": 8.44,
+  "chunk_158MB_ms": 4.22,
+  "chunk_79MB_ms": 2.11
+ },
+ "simulated": {
+  "m=16,s=1": {
+   "electrical_ms": 42.3,
+   "best_static_ms": 131.3,
+   "max_tau_us_optics_within_5pct_of_electrical": 10,
+   "max_tau_us_dynamic_beats_static_by_5pct": 10000,
+   "max_tau_us_isolated_hd_beats_static_hd": 3000,
+   "isolation_ever_beats_shared_pp_priority": false
+  },
+  "m=16,s=3": {
+   "electrical_ms": 66.4,
+   "best_static_ms": 150.4,
+   "max_tau_us_optics_within_5pct_of_electrical": 10,
+   "max_tau_us_dynamic_beats_static_by_5pct": 10000,
+   "max_tau_us_isolated_hd_beats_static_hd": 100000,
+   "isolation_ever_beats_shared_pp_priority": false
+  },
+  "m=16,s=8": {
+   "electrical_ms": 99.0,
+   "best_static_ms": 172.5,
+   "max_tau_us_optics_within_5pct_of_electrical": 100,
+   "max_tau_us_dynamic_beats_static_by_5pct": 10000,
+   "max_tau_us_isolated_hd_beats_static_hd": 10000,
+   "isolation_ever_beats_shared_pp_priority": false
+  },
+  "m=4,s=1": {
+   "electrical_ms": 38.5,
+   "best_static_ms": 101.0,
+   "max_tau_us_optics_within_5pct_of_electrical": 100,
+   "max_tau_us_dynamic_beats_static_by_5pct": 10000,
+   "max_tau_us_isolated_hd_beats_static_hd": 1000,
+   "isolation_ever_beats_shared_pp_priority": false
+  },
+  "m=4,s=3": {
+   "electrical_ms": 62.6,
+   "best_static_ms": 120.1,
+   "max_tau_us_optics_within_5pct_of_electrical": 100,
+   "max_tau_us_dynamic_beats_static_by_5pct": 10000,
+   "max_tau_us_isolated_hd_beats_static_hd": 100000,
+   "isolation_ever_beats_shared_pp_priority": false
+  },
+  "m=4,s=8": {
+   "electrical_ms": 95.1,
+   "best_static_ms": 142.2,
+   "max_tau_us_optics_within_5pct_of_electrical": 100,
+   "max_tau_us_dynamic_beats_static_by_5pct": 10000,
+   "max_tau_us_isolated_hd_beats_static_hd": 10000,
+   "isolation_ever_beats_shared_pp_priority": false
+  }
+ }
+}

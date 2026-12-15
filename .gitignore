@@ -1,0 +1,10 @@
+.DS_Store
+*.o
+*.so
+*.tar
+*.tar.gz
+out/
+# Simulation outputs and built SST libraries. The rest of work/ (your code and inputs) is tracked,
+# so you can commit it to your fork.
+work/out/
+work/sst-lib/

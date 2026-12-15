@@ -1,0 +1,158 @@
+{
+ "breakeven": [
+  {
+   "fabric": "Opus 3-tier rail EPS vs photonic rails, H200 400G",
+   "gpu": "H200",
+   "power_basis": "whole node (DGX max)",
+   "p_node_w": 1275.0,
+   "p_net_el_w": 257.6,
+   "p_net_opt_w": 10.8,
+   "network_power_saving_pct": 95.8,
+   "breakeven_slowdown_pct": 19.2,
+   "energy_change_at_zero_slowdown_pct": -16.11
+  },
+  {
+   "fabric": "Opus 3-tier rail EPS vs photonic rails, H200 400G",
+   "gpu": "H200",
+   "power_basis": "GPU TDP only",
+   "p_node_w": 700,
+   "p_net_el_w": 257.6,
+   "p_net_opt_w": 10.8,
+   "network_power_saving_pct": 95.8,
+   "breakeven_slowdown_pct": 34.73,
+   "energy_change_at_zero_slowdown_pct": -25.78
+  },
+  {
+   "fabric": "Opus 3-tier rail EPS vs photonic rails, B200 800G",
+   "gpu": "B200",
+   "power_basis": "whole node (DGX max)",
+   "p_node_w": 1787.5,
+   "p_net_el_w": 258.4,
+   "p_net_opt_w": 16.8,
+   "network_power_saving_pct": 93.5,
+   "breakeven_slowdown_pct": 13.39,
+   "energy_change_at_zero_slowdown_pct": -11.81
+  },
+  {
+   "fabric": "Opus 3-tier rail EPS vs photonic rails, B200 800G",
+   "gpu": "B200",
+   "power_basis": "GPU TDP only",
+   "p_node_w": 1000,
+   "p_net_el_w": 258.4,
+   "p_net_opt_w": 16.8,
+   "network_power_saving_pct": 93.5,
+   "breakeven_slowdown_pct": 23.76,
+   "energy_change_at_zero_slowdown_pct": -19.2
+  },
+  {
+   "fabric": "This project, 1-tier 800G star vs SiPh OCS, B200",
+   "gpu": "B200",
+   "power_basis": "whole node (DGX max)",
+   "p_node_w": 1787.5,
+   "p_net_el_w": 49.1,
+   "p_net_opt_w": 19.3,
+   "network_power_saving_pct": 60.7,
+   "breakeven_slowdown_pct": 1.65,
+   "energy_change_at_zero_slowdown_pct": -1.62
+  },
+  {
+   "fabric": "This project, 1-tier 800G star vs SiPh OCS, B200",
+   "gpu": "B200",
+   "power_basis": "GPU TDP only",
+   "p_node_w": 1000,
+   "p_net_el_w": 49.1,
+   "p_net_opt_w": 19.3,
+   "network_power_saving_pct": 60.7,
+   "breakeven_slowdown_pct": 2.92,
+   "energy_change_at_zero_slowdown_pct": -2.84
+  },
+  {
+   "fabric": "This project, 1-tier 800G star vs MEMS OCS, B200",
+   "gpu": "B200",
+   "power_basis": "whole node (DGX max)",
+   "p_node_w": 1787.5,
+   "p_net_el_w": 49.1,
+   "p_net_opt_w": 22.3,
+   "network_power_saving_pct": 54.5,
+   "breakeven_slowdown_pct": 1.48,
+   "energy_change_at_zero_slowdown_pct": -1.46
+  },
+  {
+   "fabric": "This project, 1-tier 800G star vs MEMS OCS, B200",
+   "gpu": "B200",
+   "power_basis": "GPU TDP only",
+   "p_node_w": 1000,
+   "p_net_el_w": 49.1,
+   "p_net_opt_w": 22.3,
+   "network_power_saving_pct": 54.5,
+   "breakeven_slowdown_pct": 2.62,
+   "energy_change_at_zero_slowdown_pct": -2.55
+  },
+  {
+   "fabric": "This project, 1-tier 800G star vs SiPh OCS, A100",
+   "gpu": "A100",
+   "power_basis": "whole node (DGX max)",
+   "p_node_w": 812.5,
+   "p_net_el_w": 49.1,
+   "p_net_opt_w": 19.3,
+   "network_power_saving_pct": 60.7,
+   "breakeven_slowdown_pct": 3.58,
+   "energy_change_at_zero_slowdown_pct": -3.46
+  },
+  {
+   "fabric": "This project, 1-tier 800G star vs SiPh OCS, A100",
+   "gpu": "A100",
+   "power_basis": "GPU TDP only",
+   "p_node_w": 400,
+   "p_net_el_w": 49.1,
+   "p_net_opt_w": 19.3,
+   "network_power_saving_pct": 60.7,
+   "breakeven_slowdown_pct": 7.11,
+   "energy_change_at_zero_slowdown_pct": -6.64
+  }
+ ],
+ "opus_points": [
+  {
+   "result": "128 H200, Llama-80B, 100 ms OCS",
+   "gpu": "H200",
+   "reported_slowdown_pct": 5.31,
+   "energy_change_node_pct": -11.65,
+   "energy_change_gpu_only_pct": -21.84
+  },
+  {
+   "result": "512 H200, 10 ms OCS",
+   "gpu": "H200",
+   "reported_slowdown_pct": 6.62,
+   "energy_change_node_pct": -10.55,
+   "energy_change_gpu_only_pct": -20.86
+  },
+  {
+   "result": "256 H200 MoE, 88.9% A2A on scale-out, 1 ms",
+   "gpu": "H200",
+   "reported_slowdown_pct": 8.1,
+   "energy_change_node_pct": -9.31,
+   "energy_change_gpu_only_pct": -19.77
+  },
+  {
+   "result": "256 H200 MoE, 88.9% A2A on scale-out, 10 ms",
+   "gpu": "H200",
+   "reported_slowdown_pct": 22.5,
+   "energy_change_node_pct": 2.77,
+   "energy_change_gpu_only_pct": -9.08
+  },
+  {
+   "result": "512 B200, GPT-80B, 10 ms OCS",
+   "gpu": "B200",
+   "reported_slowdown_pct": 2.49,
+   "energy_change_node_pct": -9.61,
+   "energy_change_gpu_only_pct": -17.19
+  },
+  {
+   "result": "2048 B200, 10 ms OCS",
+   "gpu": "B200",
+   "reported_slowdown_pct": 11.22,
+   "energy_change_node_pct": -1.92,
+   "energy_change_gpu_only_pct": -10.14
+  }
+ ]
+}

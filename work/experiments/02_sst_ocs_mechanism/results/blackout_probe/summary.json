@@ -1,0 +1,12 @@
+{
+  "tasks": 1,
+  "iteration_ns": 83989.12,
+  "send_bytes": 1048576,
+  "dependency_checks": "pass",
+  "serial_gpu_checks": "pass",
+  "request_ns": 1000,
+  "configured_reconfiguration_ns": 100000,
+  "new_mapping_earliest_ns": 101000,
+  "blackout_enforced": false,
+  "status": "BLOCKED"
+}

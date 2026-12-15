@@ -1,0 +1,7 @@
+% Henry's second half of the abstract.
+This report asks what these regimes mean for energy, GPU speed, scale and traffic type.
+Energy per iteration falls only while the optical slowdown stays below a break-even value set by the electrical fabric being replaced: 1.6\%, 5.4\% and 13.4\% for one, two and three tiers on B200-class nodes.
+Faster GPUs shrink the idle windows that hide switching, so they need faster switches.
+At scale, switch radix decides: isolated PP shrinks the required switch by the pipeline depth, and with halving-doubling all-reduce at 1,024--2,048 H100-class GPUs it costs 1.2--1.4\% in time and saves 5.6--5.9\% of energy against an electrical Clos.
+With ring all-reduce, whose partners never change, plain fixed fiber is the best optical design we tested for GPT-3 175B at 4,096--8,192 GPUs.
+For mixture-of-experts all-to-all traffic, every optical design we tested is slower, by 5.5--61\%.

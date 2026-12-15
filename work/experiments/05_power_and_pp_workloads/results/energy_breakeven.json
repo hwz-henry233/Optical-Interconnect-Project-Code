@@ -1,0 +1,29 @@
+{
+ "rule": "optical design uses less energy per iteration iff T_opt/T_el < (N*P_gpu + P_net,el)/(N*P_gpu + P_net,opt)",
+ "network_W": {
+  "electrical": 1572.0,
+  "siph_shared": 617.8,
+  "mems_shared": 715.3,
+  "static": 512.0
+ },
+ "allowed_slowdown": {
+  "s=1": {
+   "gpu_W": 400.0,
+   "max_slowdown_pct_siph": 7.11,
+   "max_slowdown_pct_mems": 6.34,
+   "max_slowdown_pct_static": 7.96
+  },
+  "s=3": {
+   "gpu_W": 700.0,
+   "max_slowdown_pct_siph": 4.15,
+   "max_slowdown_pct_mems": 3.71,
+   "max_slowdown_pct_static": 4.63
+  },
+  "s=8": {
+   "gpu_W": 1000.0,
+   "max_slowdown_pct_siph": 2.93,
+   "max_slowdown_pct_mems": 2.62,
+   "max_slowdown_pct_static": 3.26
+  }
+ }
+}

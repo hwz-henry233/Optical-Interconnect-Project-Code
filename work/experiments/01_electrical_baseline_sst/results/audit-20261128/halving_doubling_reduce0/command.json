@@ -1,0 +1,15 @@
+[
+  "sst",
+  "/work/project-a-checkpoint-20261122/dag/network.py",
+  "--",
+  "--nodes",
+  "8",
+  "--rate",
+  "100",
+  "--event-bytes",
+  "65536",
+  "--graph",
+  "/work/project-a-checkpoint-20261122/results/audit-20261128/halving_doubling_reduce0/graph.csv",
+  "--out",
+  "/work/project-a-checkpoint-20261122/results/audit-20261128/halving_doubling_reduce0"
+]

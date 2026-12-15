@@ -1,0 +1,11 @@
+PASS static_k1_hd_200G_per_step 4698220.5 vs 4698220.5 ns (-0.0000%)
+PASS dynamic_k1_hd_tau0_reaches_600G 1636378.6 vs 1566473.5 ns (+4.4626%)
+PASS dynamic_k1_hd_huge_tau_equals_static 4698220.5 vs 4698220.5 ns (-0.0000%)
+PASS fixed_pp_unaffected_by_dp_reconfiguration 1684375.2 vs 1684375.2 ns (+0.0000%)
+PASS shared_k0_idle_pp_no_slower_than_one_lane 309815 ns, 7 lanes added
+PASS shared_k0_dp_borrows_idle_pp_lane
+PASS shared_k0_pp_pays_interruption 19395774 >= 1784375 ns
+PASS shared_k0_preempt_pp_waits_drain_plus_tau 1786251 in [1784375, 1805447] ns
+PASS electrical_isolated_transfer 1580.4 vs 1580.4 ns (+0.0000%)
+PASS electrical_ring_allreduce 1187355.1 vs 1187355.1 ns (-0.0000%)
+10/10 checks pass

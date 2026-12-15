@@ -1,0 +1,2 @@
+g++ -std=c++17  -std=c++17 -fexcess-precision=fast -fPIC -DHAVE_CONFIG_H -I/opt/sst/core/include -I/opt/sst/elements/include -c segmented_trace_endpoint.cc -o segmented_trace_endpoint.o
+g++ -std=c++17  -std=c++17 -fexcess-precision=fast -fPIC -DHAVE_CONFIG_H -I/opt/sst/core/include -I/opt/sst/elements/include -shared -fno-common -Wl,-undefined -Wl,dynamic_lookup -o libproject_a_trace.so segmented_trace_endpoint.o

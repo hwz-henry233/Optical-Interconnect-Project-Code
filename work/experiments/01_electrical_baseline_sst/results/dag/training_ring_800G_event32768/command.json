@@ -1,0 +1,15 @@
+[
+  "sst",
+  "/work/project-a-checkpoint-20261122/dag/network.py",
+  "--",
+  "--nodes",
+  "32",
+  "--rate",
+  "800",
+  "--event-bytes",
+  "32768",
+  "--graph",
+  "/work/project-a-checkpoint-20261122/results/dag/training_ring_800G_event32768/graph.csv",
+  "--out",
+  "/work/project-a-checkpoint-20261122/results/dag/training_ring_800G_event32768"
+]

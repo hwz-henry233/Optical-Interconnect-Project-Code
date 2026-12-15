@@ -1,0 +1,15 @@
+[
+ "sst",
+ "/work/project-a-checkpoint-20261122/dag/network.py",
+ "--",
+ "--nodes",
+ "32",
+ "--rate",
+ "800",
+ "--event-bytes",
+ "65536",
+ "--graph",
+ "/work/project-a-decision-map-20261130/results/sst_spotcheck/electrical_ring_s8_m4/graph.csv",
+ "--out",
+ "/work/project-a-decision-map-20261130/results/sst_spotcheck/electrical_ring_s8_m4"
+]

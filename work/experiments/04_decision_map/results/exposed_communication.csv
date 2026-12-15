@@ -1,0 +1,7 @@
+m,s,ideal_s,electrical_best_alg,electrical_exposed_ms,electrical_exposed_pct_of_iteration,static_optical_best_alg,static_optical_exposed_ms,static_optical_exposed_pct_of_iteration
+16,1,5.1339,halving_doubling,42.3,0.82,ring,131.3,2.49
+16,3,1.7113,halving_doubling,66.4,3.73,ring,150.4,8.08
+16,8,0.6417,halving_doubling,99.0,13.36,ring,172.5,21.19
+4,1,1.92,halving_doubling,38.5,1.96,ring,101.0,5.0
+4,3,0.64,halving_doubling,62.6,8.91,ring,120.1,15.8
+4,8,0.24,halving_doubling,95.1,28.39,ring,142.2,37.21

@@ -1,0 +1,35 @@
+[
+  {
+    "tasks": 3,
+    "iteration_ns": 671191.68,
+    "send_bytes": 16777216,
+    "dependency_checks": "pass",
+    "serial_gpu_checks": "pass",
+    "mode": "static",
+    "PP_ns": 671191.68,
+    "DP_ns": 225546.88,
+    "status": "PASS"
+  },
+  {
+    "tasks": 3,
+    "iteration_ns": 671191.68,
+    "send_bytes": 16777216,
+    "dependency_checks": "pass",
+    "serial_gpu_checks": "pass",
+    "mode": "isolated",
+    "PP_ns": 671191.68,
+    "DP_ns": 246317.44,
+    "status": "PASS"
+  },
+  {
+    "tasks": 3,
+    "iteration_ns": 832445.44,
+    "send_bytes": 16777216,
+    "dependency_checks": "pass",
+    "serial_gpu_checks": "pass",
+    "mode": "reservation",
+    "PP_ns": 832445.44,
+    "DP_ns": 246317.44,
+    "status": "PASS"
+  }
+]

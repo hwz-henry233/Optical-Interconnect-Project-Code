@@ -1,0 +1,4 @@
+topology: [ Switch ]
+npus_count: [ 8 ]
+bandwidth: [ 100.0 ]  # GB/s per NPU = 800 Gb/s
+latency: [ 925.0 ]    # ns, same electrical path latency as the Python and SST models

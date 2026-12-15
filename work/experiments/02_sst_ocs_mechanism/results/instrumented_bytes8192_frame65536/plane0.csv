@@ -1,0 +1,5 @@
+time_ps,event,packet,bytes,outstanding,admitted_bytes,credit_pending
+0,admit,0,8192,1,8192,0
+51920,switch_data,-1,0,1,8192,1
+152400,credit_return,-1,0,1,8192,0
+758400,tail,0,8192,0,0,0

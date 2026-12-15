@@ -1,0 +1,4 @@
+training_ring_400G_event524288 {"tasks": 20000, "iteration_ns": 5286357640.76, "send_bytes": 370810949120, "dependency_checks": "pass", "serial_gpu_checks": "pass", "wall_seconds": 1.5123069590001705}
+training_ring_800G_event524288 {"tasks": 20000, "iteration_ns": 5203312609.24, "send_bytes": 370810949120, "dependency_checks": "pass", "serial_gpu_checks": "pass", "wall_seconds": 1.5575401680000596}
+training_halving_doubling_400G_event524288 {"tasks": 14880, "iteration_ns": 5223890785.88, "send_bytes": 370810949120, "dependency_checks": "pass", "serial_gpu_checks": "pass", "wall_seconds": 1.4852289180000753}
+training_halving_doubling_800G_event524288 {"tasks": 14880, "iteration_ns": 5176073929.96, "send_bytes": 370810949120, "dependency_checks": "pass", "serial_gpu_checks": "pass", "wall_seconds": 1.4078978339998685}

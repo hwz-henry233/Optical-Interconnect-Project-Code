@@ -1,0 +1,20 @@
+% ===== SHARED: Related Work (identical in both papers) =====
+\section{Related Work}\label{sec:related}
+\textbf{Optical fabrics for training.} TPU v4 uses OCSes to connect blocks of a machine into slices, configured per job~\cite{tpuv4}, on the MEMS switch technology described in Apollo~\cite{apollo}.
+TopoOpt also fixes one topology for a whole job, chosen jointly with the parallelization strategy~\cite{topoopt}, and the silicon-photonic testbed of Zhu et al.\ reconfigures only before an application starts~\cite{zhu2022}.
+SiP-ML studies both extremes: one-shot circuits on an OCS, and a ring that re-tunes micro-ring resonators during training with a \SI{25}{\micro s} delay~\cite{sipml}.
+It finds that with delays above about \SI{300}{\micro s} a one-shot allocation beats dynamic reconfiguration, which is in line with our result that on-demand switching stops paying between \SI{100}{\micro s} and a few milliseconds.
+None of these works compares shared with isolated PP links.
+
+\textbf{PP sharing versus isolation.} Opus reconfigures photonic rails at phase boundaries, time-multiplexes PP with other traffic, sweeps $\tau$ from 0 to 1,000\,ms, and reports a network-power reduction of more than $23\times$~\cite{opus}.
+ACOS builds each parallelism dimension from arrays of low-radix OCSes, keeps PP on a static linear topology, and reconfigures between collectives with an \SI{8}{ms} delay~\cite{acos}.
+Our phase-planned controller follows the Opus approach, and our fixed-fiber and isolated designs follow the ACOS choice for PP.
+We add a direct comparison of the two on the same lanes, steady-state measurement, a closed-form window model for where phase planning stops paying, a radix argument for isolation at scale, and an energy account that includes node power.
+
+\textbf{Schedule optimization.} SWOT overlaps reconfiguration with communication inside a collective using a mixed-integer linear program (MILP), with \SI{200}{\micro s} as its typical delay~\cite{swot}.
+Flux computes MILP-optimal OCS schedules from the training task graph for delays of \SI{1}{\micro s} to \SI{1}{ms}, on 8 GPUs without PP~\cite{flux}.
+DELTA derives a topology from the task graph and keeps it static within an iteration~\cite{delta}.
+These works optimize the schedule or topology of a given fabric. We ask which fabric structure, shared or isolated, is worth scheduling on; our heuristic controllers are a lower bound on what such schedulers could achieve.
+
+\textbf{MoE traffic.} MixNet adds an OCS to an existing electrical fabric and reconfigures it before MoE all-to-all phases~\cite{mixnet}.
+Our negative result for all-optical circuits under MoE traffic is consistent with its choice to keep an electrical network in the loop.

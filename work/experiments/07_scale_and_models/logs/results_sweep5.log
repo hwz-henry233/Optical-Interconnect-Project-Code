@@ -1,0 +1,22 @@
+105 cases to run
+gpt3_175b_tp8_pp8 8192 halv 8 isolated_k2 10000 929.5 ms wall 897s
+gpt3_175b_tp8_pp8 4096 halv 8 isolated_k2 10000 1314.0 ms wall 155s
+gpt3_175b_tp8_pp8 4096 halv 8 isolated_k1 50000 1493.9 ms wall 389s
+gpt3_175b_tp8_pp8 4096 halv 8 phase_q1 50000 1319.2 ms wall 57s
+gpt3_175b_tp8_pp8 4096 halv 8 phase_q1 10000 1271.7 ms wall 67s
+gpt3_175b_tp8_pp8 4096 halv 8 isolated_k1 1000 1170.8 ms wall 123s
+gpt3_175b_tp8_pp8 4096 halv 8 phase_q1 1000 1271.7 ms wall 63s
+gpt3_175b_tp8_pp8 4096 halv 8 isolated_k1 10 1160.9 ms wall 115s
+gpt3_175b_tp8_pp8 4096 halv 8 phase_q1 10 1271.7 ms wall 64s
+gpt3_175b_tp8_pp8 4096 halv 3 isolated_k1 50000 3178.8 ms wall 287s
+gpt3_175b_tp8_pp8 4096 halv 3 phase_q1 50000 2943.2 ms wall 133s
+gpt3_175b_tp8_pp8 4096 halv 3 phase_q1 10000 2924.2 ms wall 140s
+gpt3_175b_tp8_pp8 4096 halv 3 isolated_k1 1000 2838.1 ms wall 66s
+gpt3_175b_tp8_pp8 4096 halv 3 phase_q1 1000 2924.2 ms wall 131s
+gpt3_175b_tp8_pp8 4096 halv 3 isolated_k1 10 2827.1 ms wall 58s
+gpt3_175b_tp8_pp8 4096 halv 3 phase_q1 10 2924.2 ms wall 127s
+megatron_1t_tp8_pp32 8192 halv 8 isolated_k1 10 5135.2 ms wall 170s
+megatron_1t_tp8_pp32 8192 halv 8 static_k1 0 5482.7 ms wall 42s
+megatron_1t_tp8_pp32 8192 halv 8 electrical 0 4868.6 ms wall 32s
+megatron_1t_tp8_pp32 8192 halv 8 ideal 0 4688.4 ms wall 10s
+megatron_1t_tp8_pp32 4096 halv 8 isolated_k1 10 8863.8 ms wall 42s

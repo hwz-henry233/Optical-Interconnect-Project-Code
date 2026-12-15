@@ -1,0 +1,23 @@
+[
+  "sst",
+  "/work/project-a-eight-port-20261130/network.py",
+  "--",
+  "--graph",
+  "/work/project-a-eight-port-20261130/results/training_halving_doubling_reservation/graph.csv",
+  "--out",
+  "/work/project-a-eight-port-20261130/results/training_halving_doubling_reservation",
+  "--algorithm",
+  "halving_doubling",
+  "--mode",
+  "reservation",
+  "--frame",
+  "65536",
+  "--buffer",
+  "64KiB",
+  "--hold-ns",
+  "1000000",
+  "--recovery-ns",
+  "100000",
+  "--until-ns",
+  "7000000000"
+]

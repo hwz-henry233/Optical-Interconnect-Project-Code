@@ -1,0 +1,11 @@
+WARNING: Building component "gate0" with no links assigned.
+WARNING: Building component "gate1" with no links assigned.
+WARNING: Building component "gate2" with no links assigned.
+WARNING: Building component "gate3" with no links assigned.
+WARNING: Building component "gate4" with no links assigned.
+WARNING: Building component "gate5" with no links assigned.
+WARNING: Building component "gate6" with no links assigned.
+WARNING: Building component "gate7" with no links assigned.
+WARNING: Building component "coordinator" with no links assigned.
+Completed 3 tasks; iteration_ns=832456.320
+Simulation is complete, simulated time: 1.92 ms

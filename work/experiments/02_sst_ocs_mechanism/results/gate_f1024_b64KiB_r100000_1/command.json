@@ -1,0 +1,16 @@
+[
+  "sst",
+  "/work/project-a-sst-optical-20261130/gated_network.py",
+  "--",
+  "--graph",
+  "/work/project-a-sst-optical-20261130/results/gate_f1024_b64KiB_r100000_1/graph.csv",
+  "--out",
+  "/work/project-a-sst-optical-20261130/results/gate_f1024_b64KiB_r100000_1",
+  "--frame",
+  "1024",
+  "--buffer",
+  "64KiB",
+  "--recovery-ns",
+  "100000",
+  "--gate"
+]

@@ -1,0 +1,8 @@
+6 cases to run
+gpt3_175b_tp8_pp8 512 halv 3 electrical_g300 0 17458.2 ms wall 2s
+gpt3_175b_tp8_pp8 2048 halv 3 electrical_g128 0 5418.8 ms wall 4s
+gpt3_175b_tp8_pp8 512 halv 8 electrical_g300 0 6745.2 ms wall 2s
+gpt3_175b_tp8_pp8 2048 halv 8 electrical_g128 0 2473.7 ms wall 4s
+gpt3_175b_tp8_pp8 8192 halv 3 electrical_g128 0 2301.9 ms wall 17s
+gpt3_175b_tp8_pp8 8192 halv 8 electrical_g128 0 1299.0 ms wall 18s
+SWEEP COMPLETE

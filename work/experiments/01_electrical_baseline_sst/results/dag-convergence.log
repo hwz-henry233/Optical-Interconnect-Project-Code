@@ -1,0 +1,8 @@
+training_ring_400G_event131072 {"tasks": 20000, "iteration_ns": 5286381233.72, "send_bytes": 370810949120, "dependency_checks": "pass", "serial_gpu_checks": "pass", "wall_seconds": 4.282246084000008}
+training_ring_800G_event131072 {"tasks": 20000, "iteration_ns": 5203261491.16, "send_bytes": 370810949120, "dependency_checks": "pass", "serial_gpu_checks": "pass", "wall_seconds": 4.344208544000139}
+training_halving_doubling_400G_event131072 {"tasks": 14880, "iteration_ns": 5223867192.92, "send_bytes": 370810949120, "dependency_checks": "pass", "serial_gpu_checks": "pass", "wall_seconds": 4.217557792999969}
+training_halving_doubling_800G_event131072 {"tasks": 14880, "iteration_ns": 5176050337.0, "send_bytes": 370810949120, "dependency_checks": "pass", "serial_gpu_checks": "pass", "wall_seconds": 4.247365003000141}
+training_ring_400G_event32768 {"tasks": 20000, "iteration_ns": 5286418589.24, "send_bytes": 370810949120, "dependency_checks": "pass", "serial_gpu_checks": "pass", "wall_seconds": 15.841221964999932}
+training_ring_800G_event32768 {"tasks": 20000, "iteration_ns": 5203283118.04, "send_bytes": 370810949120, "dependency_checks": "pass", "serial_gpu_checks": "pass", "wall_seconds": 15.785896716000025}
+training_halving_doubling_400G_event32768 {"tasks": 14880, "iteration_ns": 5223890785.88, "send_bytes": 370810949120, "dependency_checks": "pass", "serial_gpu_checks": "pass", "wall_seconds": 15.999739090000048}
+training_halving_doubling_800G_event32768 {"tasks": 14880, "iteration_ns": 5176057218.28, "send_bytes": 370810949120, "dependency_checks": "pass", "serial_gpu_checks": "pass", "wall_seconds": 16.023801841000022}

@@ -1,0 +1,10 @@
+[
+  "sst",
+  "/work/project-a-sst-optical-20261130/network.py",
+  "--",
+  "--graph",
+  "/work/project-a-sst-optical-20261130/results/blackout_probe/graph.csv",
+  "--out",
+  "/work/project-a-sst-optical-20261130/results/blackout_probe",
+  "--blackout-probe"
+]

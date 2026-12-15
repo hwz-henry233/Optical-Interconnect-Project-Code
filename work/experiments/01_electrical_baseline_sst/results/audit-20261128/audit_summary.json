@@ -1,0 +1,50 @@
+{
+  "scope": "saved-result consistency and independent traffic/accounting checks",
+  "saved_dag_cases": [
+    "halving_doubling_reduce0",
+    "halving_doubling_reduce100",
+    "ring_reduce0",
+    "ring_reduce100",
+    "serial",
+    "tiny",
+    "tiny_pp_dp",
+    "training_halving_doubling_400G_event131072",
+    "training_halving_doubling_400G_event32768",
+    "training_halving_doubling_400G_event524288",
+    "training_halving_doubling_800G_event131072",
+    "training_halving_doubling_800G_event32768",
+    "training_halving_doubling_800G_event524288",
+    "training_ring_400G_event131072",
+    "training_ring_400G_event32768",
+    "training_ring_400G_event524288",
+    "training_ring_800G_event131072",
+    "training_ring_800G_event32768",
+    "training_ring_800G_event524288"
+  ],
+  "fresh_reruns": [
+    "halving_doubling_reduce0",
+    "halving_doubling_reduce100",
+    "ring_reduce0",
+    "ring_reduce100",
+    "serial",
+    "tiny",
+    "tiny_pp_dp",
+    "training_halving_doubling_400G_event32768",
+    "training_halving_doubling_800G_event32768",
+    "training_ring_400G_event32768",
+    "training_ring_800G_event32768"
+  ],
+  "saved_network_checks": 16,
+  "network_max_error_percent": 0.0936495482041888,
+  "power_ledger": "arithmetic consistent; total system power remains unresolved",
+  "source_sha256": {
+    "dag/Makefile": "14564f906c9bcd0e35b56389a308f9b83d77679630fe80fc1832312480e7629a",
+    "dag/audit.py": "34867134de8999f18d18d731c27d2404246782e749e37f87d05540ef82dc3100",
+    "dag/dag.cc": "efac6101d046170bc33afede267ca53379fd49ee8b001cc2808b58459d0f9c8b",
+    "dag/network.py": "14ec9505860751041b7f0416d24f5d93b989de364bfb2611a4a7b85ebc8dde3e",
+    "dag/run.py": "cefda6ff8a45ccbfa24814e831e666b656ef948d7c80922b0701164550c25750",
+    "dag/summarize.py": "c67e49a416ff6075f19f80b8e5de4ab07234f21a7746fdef4acb256b972f10e3",
+    "dag/workload.py": "3e6773ebb68b39580645a3d854881c5014a3941d7b1dca8221ea33c6811cefce"
+  },
+  "status": "PASS"
+}

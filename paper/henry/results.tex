@@ -1,0 +1,265 @@
+% =====================================================================================
+\section{Experimental Results and Analysis}\label{sec:results}
+% =====================================================================================
+\subsection{Starting point: three regimes at 32 GPUs}\label{sec:main}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{main_comparison}
+  % src: 06 results/steady_winners.csv (workload=base, ring, s=8)
+  \caption{Team result: steady-state slowdown versus the electrical switch for GPT-3 13B, PP\,=\,4\,$\times$\,DP\,=\,8, ring all-reduce, B200-class GPUs; best design of each family.}
+  \label{fig:main}
+\end{figure}
+
+This section builds on the team's 32-GPU comparison, which is G.~Guan's part of the project (Fig.~\ref{fig:main}).
+On B200-class GPUs with ring all-reduce, greedy sharing matches the electrical switch at \SI{10}{\micro s} ($-0.4$\%), phase-planned sharing stays within $+1.3$\% to $+4.5$\% from 1 to \SI{30}{ms}, and at \SI{100}{ms} fixed fiber is best ($+9.3$\% vs $+17.7$\% for phase planning).
+% src: steady_winners.csv base/ring/s=8
+Over all 126 cases, greedy sharing wins 30 of 36 at $\tau \le \SI{100}{\micro s}$, phase planning 67 of 72 at 1--\SI{30}{ms}, and fixed fiber 14 of 18 at \SI{100}{ms}.
+% src: 06 results/steady_summary.json; steady_winners.csv
+Condition~(\ref{eq:window}) predicts the winner between phase planning and isolation in all 168 phase-planning cases. In the case of Fig.~\ref{fig:main}, $\Wup = 11.7$\,ms, $\Wdown = 73.9$\,ms and $G = 109$\,ms give $\tau^* \approx 97$\,ms.
+% src: 06 results/phase_window_model.csv
+
+\subsection{Energy: when saved network power pays}\label{sec:energy}
+
+\begin{table}[t]
+\caption{Network power for 32 GPUs (W), from the project power ledger}\label{tab:power}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Design & Pluggable & Co-packaged optics\\
+\midrule
+Electrical 800G switch & 1,572 & 906\\
+Fixed fiber (no switch) & 512 & 179\\
+MEMS OCS, shared / isolated $k\!=\!1$ & 715 / 664 & 383 / 332\\
+SiPh OCS, shared / isolated $k\!=\!1$ & 618 / 591 & 285 / 259\\
+\bottomrule
+\end{tabular}
+% src: 05 results/network_power_ledger.csv (CPO removes 65% of optics power on both fabrics)
+\end{table}
+
+\textbf{Network power.} One DR8 module per GPU replaces two modules per link plus the packet switch (Table~\ref{tab:power}).
+The optical designs draw 55--67\% less network power than the electrical switch, and 58--80\% less if both fabrics use co-packaged optics (65\% less optics power).
+% src: network_power_ledger.csv: 1 - 715.3/1572 = 54.5 %, 1 - 512/1572 = 67.4 %
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{energy_breakeven}
+  % src: 06 results/energy_breakeven_by_fabric.csv; 07 results/scale_feasible_best.csv (115.4 / 18.5 W)
+  \caption{Energy per iteration versus optical slowdown for B200-class nodes (1,787.5\,W per GPU). Circles mark the break-even slowdown $x^*$ of (\ref{eq:xstar}) against electrical fabrics with 1, 2 and 3 tiers.}
+  \label{fig:energy}
+\end{figure}
+
+\textbf{Break-even slowdown.} The network draws only 3--17\% of total node-plus-network power here, so a small loss of time cancels a large cut in network power.
+Fig.~\ref{fig:energy} applies (\ref{eq:xstar}) to B200-class nodes.
+Against our 32-GPU single switch (49.1 vs 19.3\,W per GPU for SiPh), $x^* = 1.6$\%. Against a 2-tier rail Clos at 1,024--2,048 GPUs (115.4 vs 18.5\,W), $x^* = 5.4$\%. Against the 3-tier rail fabric of Opus (258.4 vs 16.8\,W), $x^* = 13.4$\%.
+% src: energy_breakeven_by_fabric.csv (1.65, 13.39); (115.4-18.5)/(1787.5+18.5) = 5.37 %
+On A100-class nodes the 32-GPU value rises to 3.6\%, because the network is a larger share of node power.
+% src: energy_breakeven_by_fabric.csv (SiPh A100 3.58)
+The least certain inputs do not change this picture: varying SiPh driver power from 2 to 30\,W per plane, packet-switch power from 400 to 700\,W, or module power from 14 to 17\,W moves the single-switch $x^*$ only between 1.4\% and 1.9\%.
+% src: scripts/check_numbers.py, "x* input sensitivity"
+
+\begin{table}[t]
+\caption{Energy per iteration vs the electrical switch at simulated steady-state slowdown, 32 GPUs: range in \% and cases that save. Lowest-energy design per technology; 6 cases per cell (3 schedules $\times$ 2 collectives)}\label{tab:energy}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccc@{}}
+\toprule
+Technology & A100-class & H100-class & B200-class\\
+\midrule
+SiPh, \SI{10}{\micro s} & $-3.5$ to $-3.4$ (6/6) & $-2.3$ to $-1.9$ (6/6) & $-2.0$ to $+0.6$ (5/6)\\
+MEMS, \SI{10}{ms} & $-3.2$ to $-2.4$ (6/6) & $-1.9$ to $+1.4$ (4/6) & $-0.1$ to $+11.3$ (1/6)\\
+Slow MEMS, \SI{30}{ms} & $-3.2$ to $-2.4$ (6/6) & $-1.5$ to $+1.8$ (2/6) & $+3.0$ to $+15.3$ (0/6)\\
+\bottomrule
+\end{tabular}}
+% src: 06 results/energy_steady.csv (power_basis = node)
+\end{table}
+
+\textbf{32-GPU outcome.} Table~\ref{tab:energy} combines the simulated slowdowns with node power.
+Only the \SI{10}{\micro s} switch saves energy reliably: by 2--3.5\% on A100- and H100-class GPUs and by at most 2\% on B200-class GPUs.
+Millisecond MEMS saves energy on A100-class GPUs, whose idle windows hide $\tau$, but costs up to 11.3\% (\SI{10}{ms}) and 15.3\% (\SI{30}{ms}) more on B200-class GPUs.
+Charging GPUs at TDP only, without the rest of the node, would roughly double the apparent savings.
+
+\textbf{Re-accounting of published savings.} We applied the same accounting to Opus~\cite{opus}, keeping its own network-power figures. Its 15--24$\times$ network-power cut becomes a 12--16\% energy cut at zero slowdown.
+At the slowdowns Opus reports, the energy change ranges from $-11.7$\% (128 H200 GPUs, \SI{100}{ms} switch) to $-1.9$\% (2,048 B200 GPUs, \SI{10}{ms}), and becomes $+2.8$\% for its 256-GPU MoE case at \SI{10}{ms}, which runs 22.5\% slower.
+% src: 06 results/energy_audit_opus.csv; energy_breakeven_by_fabric.csv (-16.11, -11.81)
+Optics therefore saves energy mainly by replacing large multi-tier electrical fabrics, not inside a single-switch pod.
+
+\subsection{Sensitivity 1: switching time $\times$ GPU speed}\label{sec:sens1}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{decision_map_all}
+  % src: 06 results/steady_winners.csv (all 126 cases)
+  \caption{Best optical design (color) and its steady-state slowdown versus electrical (rounded, \%) for each switching time, GPU class and collective, for three pipeline schedules of GPT-3 13B on 32 GPUs. HD: halving-doubling.}
+  \label{fig:map}
+\end{figure*}
+
+Fig.~\ref{fig:map} sweeps $\tau$ against GPU speed for all three pipeline schedules (126 cases).
+Along most rows the best design moves from greedy sharing to phase planning to fixed fiber as $\tau$ grows.
+From A100- to B200-class GPUs the boundaries move toward faster switches and the cost grows.
+A100-class GPUs hide even a \SI{100}{ms} switch at a cost of 0.4--1.5\%.
+On H100- and B200-class GPUs with ring all-reduce, fixed fiber wins at \SI{100}{ms}; with interleaved 1F1B on B200-class GPUs it already wins at \SI{30}{ms}.
+HD changes partners at every step and so depends more on switching: on B200-class GPUs it costs 9.3--13.1\% at 3--\SI{30}{ms} for PP\,=\,4 and 7.2--11.6\% for PP\,=\,8.
+% src: steady_winners.csv (A100 @100 ms 0.4..1.5; base HD s=8 9.3/9.6/13.1; pp8 HD s=8 7.2..11.6)
+
+The mechanism is condition~(\ref{eq:window}). $\Wup$ and $\Wdown$ are compute times and shrink as GPUs get faster: for PP\,=\,4, $\Wdown$ falls from 591\,ms on A100-class to 73.9\,ms on B200-class GPUs, so less switching can be hidden.
+A deeper pipeline lengthens $\Wdown$ but also raises PP traffic, and with PP\,=\,8 the order of the regimes does not change.
+Faster GPUs thus need faster switches just to keep the same design at the same cost.
+
+\subsection{Scale: radix decides the design}\label{sec:scale}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[height=4.4cm]{radix}\hspace{6mm}
+  \includegraphics[height=4.4cm]{scale}
+  % src: left: radix rule N/8, N/64, N/256; right: 07 results/scale_feasible_best.csv (gpt3_175b, HD, s=3)
+  \caption{Left: ports per switch plane that each design needs, against available switch classes. Right: slowdown of each family's best radix-feasible design versus an 800G electrical rail Clos for GPT-3 175B with halving-doubling, H100-class GPUs, strong scaling.}
+  \label{fig:scale}
+\end{figure*}
+
+Thousands of GPUs meet a constraint that 32 GPUs do not: switch radix (Fig.~\ref{fig:scale}, left).
+Shared lanes need $N/8$ ports per plane, which outgrows the 32-port SiPh switch beyond 256 GPUs and every single-stage switch in Table~\ref{tab:switch} beyond 3,072 GPUs.
+Isolated PP needs only the DP group, so the 32-port switch suffices up to 2,048 GPUs for GPT-3 175B and up to 8,192 GPUs for Megatron-1T.
+
+\begin{table}[t]
+\caption{GPT-3 175B with halving-doubling: slowdown (\%) of the best radix-feasible design, H100-class / B200-class}\label{tab:scale}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+GPUs & Fixed fiber & Isolated PP & Phase-planned & Elec.\ at opt.\ power & Energy$^{d}$\\
+\midrule
+256 & 0.9/2.5 & 0.7/2.1 & 0.6/1.7$^{a}$ & 0.6/1.7 & $-1.7$/$-0.1$\\
+512 & 1.5/4.2 & 1.0/2.8$^{a}$ & \textbf{0.8/2.2}$^{b}$ & 1.0/3.0 & $-1.4$/$+0.7$\\
+1,024 & 2.3/6.7 & \textbf{1.2/3.3}$^{a}$ & 1.6/4.8$^{b}$ & 6.5/17.6 & $-5.9$/$-2.0$\\
+2,048 & 4.3/12.0 & \textbf{1.4/4.1}$^{a}$ & 3.5/11.8$^{c}$ & 11.8/31.6 & $-5.6$/$-1.2$\\
+4,096 & 11.9/31.8 & \textbf{4.9/13.6}$^{b}$ & -- & 20.4/53.4 & $-2.2$/$+7.9$\\
+8,192 & -- & \textbf{8.2/21.1}$^{b}$ & -- & 32.4/82.2 & $+0.8$/$+15.1$\\
+\bottomrule
+\end{tabular}}\\[2pt]
+\raggedright\scriptsize Switch: $^{a}$SiPh, 32 ports, \SI{10}{\micro s}; $^{b}$MEMS, 136 ports, \SI{10}{ms}; $^{c}$MEMS, 384 ports, \SI{50}{ms}. At 256 GPUs greedy sharing on SiPh is best ($+0.6$/$+1.5$). --: no feasible switch or too few lanes. $^{d}$Energy per iteration of the lowest-energy optical design vs the electrical Clos.
+% src: 07 results/scale_feasible_best.csv
+\end{table}
+
+\textbf{GPT-3 175B with HD.} Table~\ref{tab:scale} and Fig.~\ref{fig:scale} (right) show the consequences.
+At 1,024--2,048 GPUs, isolated PP with switched DP is the best optical design, at $+1.2$\% to $+1.4$\% on H100-class and $+3.3$\% to $+4.1$\% on B200-class GPUs.
+It also saves 5.6--5.9\% of energy on H100-class and 1.2--2.0\% on B200-class GPUs, because the electrical fabric now needs two tiers and $x^*$ rises to 7.5\% and 5.4\%.
+Phase-planned sharing falls behind from 1,024 GPUs because only slow switches are large enough for it.
+Fixed fiber falls behind because each HD step can use only the lanes wired to that partner, which makes its slowdown 2--3 times that of isolated PP at 1,024--2,048 GPUs; at 8,192 GPUs (DP\,=\,128) it needs 7 partners but has only 6 lanes.
+Beyond 2,048 GPUs the DP group outgrows 32 ports and isolated PP falls back to MEMS.
+Strong scaling also shrinks compute per GPU, so network time grows even for the electrical fabric (to 5.1\% of the iteration on H100-class and 15.0\% on B200-class GPUs at 8,192 GPUs), and every optical shortfall weighs more.
+% src: scale_feasible_best.csv electrical_exposed_pct at 8192: 5.1 / 15.0; 07 README (mechanisms)
+
+\textbf{Matched power.} At equal bandwidth optics is slightly slower. At equal network power the order reverses, but only once the electrical fabric needs two tiers.
+The throttled Clos is about level with the best optical design at 256--512 GPUs, where one tier still affords 300\,Gb/s per GPU. From 1,024 to 8,192 GPUs, at 128\,Gb/s, it is 6.5--32\% slower than the full-rate Clos on H100-class and 18--82\% slower on B200-class GPUs, far behind optics.
+
+\begin{table}[t]
+\caption{GPT-3 175B, each optical fabric with its better collective: slowdown (\%) vs the electrical Clos with its better collective, H100-class / B200-class}\label{tab:ring}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & Phase-planned & Isolated PP & Fixed fiber & Energy of\\
+GPUs & (ring) & + switched DP (HD) & (ring) & the fastest\\
+\midrule
+1,024 & \textbf{0.7/1.7} & 1.2/3.3 & 1.4/3.6 & $-6.0$/$-3.2$\\
+2,048 & \textbf{1.3}/4.5 & 1.4/\textbf{4.1} & 1.9/4.8 & $-5.9$/$-1.2$\\
+4,096 & -- & 4.9/13.6 & \textbf{2.8/6.6} & $-4.6$/$+1.0$\\
+8,192 & -- & 8.2/21.1 & \textbf{3.9/9.0} & $-3.5$/$+3.3$\\
+\bottomrule
+\end{tabular}
+% src: paper/data/ring_scale_check.csv (ring at 2,048-8,192); 07 results/scale_feasible_best.csv (the rest)
+\end{table}
+
+\textbf{Free choice of collective.} The ranking above is for HD. With ring all-reduce the DP partners never change, so fixed fiber already has the right circuits and isolated PP has nothing to switch.
+Table~\ref{tab:ring} therefore lets every fabric use its better collective, with additional ring runs at 2,048--8,192 GPUs.
+The electrical Clos is slightly faster with HD, and isolated PP with switched DP also prefers HD; fixed fiber and phase planning prefer ring.
+At 1,024 GPUs phase-planned sharing on \SI{10}{ms} MEMS is now ahead, and at 2,048 GPUs the two approaches are within 0.4 points of each other.
+From 4,096 GPUs, where no switch in Table~\ref{tab:switch} spans a whole rail, fixed fiber with ring all-reduce is the best optical design. Its slowdown is less than 60\% of that of isolated PP with switched DP, and it needs no switch at all.
+For this model, isolating PP is thus still the right choice at the largest scales, but adapting DP connectivity there only pays for collectives that change partners.
+
+\textbf{Megatron-1T.} With PP\,=\,32 the DP group stays at 32 or below up to 8,192 GPUs, so isolated PP keeps the fast SiPh switch and costs 2.0--2.1\% (H100) and 5.2--5.5\% (B200) at 4,096--8,192 GPUs with HD.
+At 2,048 GPUs its long drain lets phase planning on a \SI{50}{ms} switch win ($+1.4$\%/$+3.9$\%).
+% src: scale_feasible_best.csv (megatron rows); 07 README
+
+\subsection{Sensitivity 2: switching time $\times$ cluster size}\label{sec:sens2}
+
+\begin{table}[t]
+\caption{Best optical family when every design gets every $\tau$ (GPT-3 175B, HD): H100-class slowdown in \%, unless noted}\label{tab:taun}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$\tau$ & 256 GPUs & 1,024 GPUs & 4,096 GPUs\\
+\midrule
+\SI{10}{\micro s} & greedy $+0.6$ & greedy $+0.6^{*}$ & isolated $+1.9^{*}$\\
+\SI{1}{ms} & phase $+0.6$ & isolated $+1.3$ & isolated $+2.3^{*}$\\
+\SI{10}{ms} & phase $+0.6$ & phase $+1.6$ & isolated $+4.9$\\
+\SI{50}{ms} & phase $+0.6$ & phase $+1.8$; B200: fixed $+6.7$ & phase $+6.1$\\
+\bottomrule
+\end{tabular}\\[2pt]
+\raggedright\scriptsize $^{*}$Hypothetical: needs 128 ports (shared, 1,024 GPUs) or 64 ports (isolated, 4,096 GPUs) at that speed.
+% src: 07 results/scale_tau_sensitivity.csv
+\end{table}
+
+Table~\ref{tab:taun} drops the radix rule to separate switching speed from radix.
+Along $\tau$ at 1,024 GPUs, the best design moves from greedy sharing to isolated PP to phase planning and, on B200-class GPUs at \SI{50}{ms}, to fixed fiber.
+Along $N$ at \SI{10}{ms}, phase planning wins up to 1,024 GPUs and isolated PP at 4,096 GPUs ($+4.9$\% vs $+5.4$\%), because DP time grows faster than the phase windows.
+Isolation itself is cheap: at 1,024 H100-class GPUs it costs 0.6 points against a hypothetical 128-port \SI{10}{\micro s} greedy switch ($+1.2$\% vs $+0.6$\%).
+The most useful device improvement would therefore be more ports at microsecond speed, which would let shared lanes win again at scale with HD.
+
+\subsection{Where optics loses: mixture of experts}\label{sec:moe}
+
+\begin{table}[t]
+\caption{MoE (8 experts, top-2, 32 GPUs): slowdown and energy vs electrical (\%)}\label{tab:moe}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Design & H100 & B200 & Energy (B200)\\
+\midrule
+Greedy sharing, $\tau = \SI{1}{\micro s}$ & $+5.5$ & $+16.8$ & $+14.9$\\
+Greedy sharing, $\tau = \SI{10}{\micro s}$ & $+7.2$ & $+19.6$ & $+17.7$\\
+Isolated PP + switched DP, \SI{10}{\micro s} & $+13.8$ & $+22.1$ & $+20.1$\\
+Greedy sharing, $\tau = \SI{100}{\micro s}$ & $+15.3$ & $+36.8$ & $+34.6$\\
+Phase-planned, \SI{10}{ms} MEMS (relay) & $+23.2$ & $+57.7$ & $+55.4$\\
+Fixed hypercube wiring (relay) & $+24.0$ & $+61.2$ & $+58.3$\\
+\bottomrule
+\end{tabular}
+% src: experiments/08_moe/results/moe_summary.csv
+\end{table}
+
+MoE adds an all-to-all among the 8 GPUs of each stage in every layer, forward and backward. Even on the electrical switch the network adds 11\% (H100) and 30\% (B200) to compute-only time.
+Every optical design is slower and uses more energy (Table~\ref{tab:moe}), even with a \SI{1}{\micro s} switch, which is faster than any device in Table~\ref{tab:switch}.
+Three mechanisms explain the loss.
+First, a packet switch interleaves all seven destinations on one port, while a circuit fabric needs a permutation per plane that together cover all seven peers. The greedy controller fills lanes destination by destination and does not find this pattern; at \SI{1}{\micro s} it reconfigured 2.3 million times in two iterations.
+Second, slow switches must relay over fixed hypercube wiring, where each message takes 1.7 hops on average and is stored and forwarded at each relay.
+Third, isolating PP removes lanes that this traffic needs ($+22.1$\% vs $+19.6$\% for sharing at \SI{10}{\micro s} on B200-class GPUs).
+% src: moe_summary.csv (reconfigs 2,268,703 at s=3, tau=1); 08 README (1.7 hops)
+
+\subsection{Summary: which design for which fabric}\label{sec:guide}
+
+\begin{table}[t]
+\caption{Design guide: change in \% vs an 800G electrical fabric. Pairs are H100-class/B200-class; other ranges span all cases. Rows from 1,024 GPUs: GPT-3 175B}\label{tab:guide}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\columnwidth}>{\raggedright\arraybackslash}p{0.28\columnwidth}>{\raggedright\arraybackslash}p{0.29\columnwidth}@{}}
+\toprule
+Situation & Best optical design & Cost or gain\\
+\midrule
+32 GPUs, $\tau \le \SI{100}{\micro s}$ & greedy sharing & time $-0.4$ to $+2.2$\\
+32 GPUs, 1--\SI{30}{ms} & phase-planned & time $+0.1$ to $+17$\\
+32 GPUs, \SI{100}{ms} & fixed fiber (14 of 18 cases) & time $+0.4$ to $+24$\\
+1,024 GPUs & phase-planned, ring & time $+0.7$/$+1.7$, energy $-6.0$/$-3.2$\\
+2,048 GPUs & isolated PP + switched DP, HD, or phase-planned, ring & time $+1.3$/$+4.1$, energy $-5.9$/$-1.2$\\
+4,096--8,192 GPUs & fixed fiber, ring & time $+2.8$ to $+3.9$/ $+6.6$ to $+9.0$\\
+MoE all-to-all & none: keep the packet switch & time $+5.5$ to $+61$\\
+\bottomrule
+\end{tabular}
+% src: 06 results/steady_winners.csv; 07 results/scale_feasible_best.csv; paper/data/ring_scale_check.csv; 08 results/moe_summary.csv
+\end{table}
+
+Table~\ref{tab:guide} collects the outcomes.
+Three quantities decide between sharing and isolation: whether $\tau$ fits the idle windows, whether a switch with that $\tau$ has enough ports, and whether the collective changes partners at all.
+Energy then follows from the slowdown and from the number of electrical tiers that the optics replaces.

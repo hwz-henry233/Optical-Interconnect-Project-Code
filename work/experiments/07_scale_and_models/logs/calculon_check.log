@@ -1,0 +1,4 @@
+{'model': 'gpt3_175b_tp8_pp8', 'N': 1024, 'design': 'ideal', 'simulated_s': 26.7036, 'calculon_s': 26.7615, 'diff_pct': -0.22}
+{'model': 'gpt3_175b_tp8_pp8', 'N': 1024, 'design': 'electrical', 'simulated_s': 26.8058, 'calculon_s': 26.7615, 'diff_pct': 0.17}
+{'model': 'megatron_1t_tp8_pp32', 'N': 2048, 'design': 'ideal', 'simulated_s': 122.469, 'calculon_s': 122.646, 'diff_pct': -0.14}
+{'model': 'megatron_1t_tp8_pp32', 'N': 2048, 'design': 'electrical', 'simulated_s': 122.7006, 'calculon_s': 122.646, 'diff_pct': 0.04}

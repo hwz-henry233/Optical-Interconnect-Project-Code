@@ -1,0 +1,13 @@
+scenario,design,transceivers,switch,extra_laser,total_W
+pluggable,Electrical 800G star,1024.0,548.0,0.0,1572.0
+pluggable,Static optics (fixed fibre),512.0,0.0,0.0,512.0
+pluggable,"MEMS OCS, shared k=0",512.0,203.3,0.0,715.3
+pluggable,"MEMS OCS, isolated k=1",512.0,152.5,0.0,664.5
+pluggable,"SiPh OCS, shared k=0",512.0,95.2,10.6,617.8
+pluggable,"SiPh OCS, isolated k=1",512.0,71.4,8.0,591.4
+CPO,Electrical 800G star,358.4,548.0,0.0,906.4
+CPO,Static optics (fixed fibre),179.2,0.0,0.0,179.2
+CPO,"MEMS OCS, shared k=0",179.2,203.3,0.0,382.5
+CPO,"MEMS OCS, isolated k=1",179.2,152.5,0.0,331.7
+CPO,"SiPh OCS, shared k=0",179.2,95.2,10.6,285.0
+CPO,"SiPh OCS, isolated k=1",179.2,71.4,8.0,258.6

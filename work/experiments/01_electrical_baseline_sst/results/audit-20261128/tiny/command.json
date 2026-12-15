@@ -1,0 +1,15 @@
+[
+  "sst",
+  "/work/project-a-checkpoint-20261122/dag/network.py",
+  "--",
+  "--nodes",
+  "3",
+  "--rate",
+  "100",
+  "--event-bytes",
+  "1024",
+  "--graph",
+  "/work/project-a-checkpoint-20261122/results/audit-20261128/tiny/graph.csv",
+  "--out",
+  "/work/project-a-checkpoint-20261122/results/audit-20261128/tiny"
+]

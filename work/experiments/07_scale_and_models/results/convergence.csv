@@ -1,0 +1,13 @@
+design,tau_us,g,frame_MiB,steady_ms,diff_vs_g1_pct
+electrical,0,1,4,8978.2,0.0
+electrical,0,4,1,8993.3,0.168
+electrical,0,4,4,8993.01,0.165
+isolated_k1,10,1,4,9084.11,0.0
+isolated_k1,10,4,1,9098.37,0.157
+isolated_k1,10,4,4,9098.37,0.157
+phase_q1,10000,1,4,9151.94,0.0
+phase_q1,10000,4,1,9164.94,0.142
+phase_q1,10000,4,4,9164.94,0.142
+static_k1,0,1,4,9156.02,0.0
+static_k1,0,4,1,9201.44,0.496
+static_k1,0,4,4,9201.44,0.496

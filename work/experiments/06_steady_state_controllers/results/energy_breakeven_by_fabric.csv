@@ -1,0 +1,11 @@
+fabric,gpu,power_basis,p_node_w,p_net_el_w,p_net_opt_w,network_power_saving_pct,breakeven_slowdown_pct,energy_change_at_zero_slowdown_pct
+"Opus 3-tier rail EPS vs photonic rails, H200 400G",H200,whole node (DGX max),1275.0,257.6,10.8,95.8,19.2,-16.11
+"Opus 3-tier rail EPS vs photonic rails, H200 400G",H200,GPU TDP only,700,257.6,10.8,95.8,34.73,-25.78
+"Opus 3-tier rail EPS vs photonic rails, B200 800G",B200,whole node (DGX max),1787.5,258.4,16.8,93.5,13.39,-11.81
+"Opus 3-tier rail EPS vs photonic rails, B200 800G",B200,GPU TDP only,1000,258.4,16.8,93.5,23.76,-19.2
+"This project, 1-tier 800G star vs SiPh OCS, B200",B200,whole node (DGX max),1787.5,49.1,19.3,60.7,1.65,-1.62
+"This project, 1-tier 800G star vs SiPh OCS, B200",B200,GPU TDP only,1000,49.1,19.3,60.7,2.92,-2.84
+"This project, 1-tier 800G star vs MEMS OCS, B200",B200,whole node (DGX max),1787.5,49.1,22.3,54.5,1.48,-1.46
+"This project, 1-tier 800G star vs MEMS OCS, B200",B200,GPU TDP only,1000,49.1,22.3,54.5,2.62,-2.55
+"This project, 1-tier 800G star vs SiPh OCS, A100",A100,whole node (DGX max),812.5,49.1,19.3,60.7,3.58,-3.46
+"This project, 1-tier 800G star vs SiPh OCS, A100",A100,GPU TDP only,400,49.1,19.3,60.7,7.11,-6.64

@@ -1,0 +1,23 @@
+[
+ "sst",
+ "/work/project-a-eight-port-20261130/network.py",
+ "--",
+ "--graph",
+ "/work/project-a-decision-map-20261130/results/sst_spotcheck/optical_static_reciprocal_ring_s8_m16/graph.csv",
+ "--out",
+ "/work/project-a-decision-map-20261130/results/sst_spotcheck/optical_static_reciprocal_ring_s8_m16",
+ "--algorithm",
+ "ring",
+ "--mode",
+ "static",
+ "--frame",
+ "65536",
+ "--buffer",
+ "64KiB",
+ "--hold-ns",
+ "1000000",
+ "--recovery-ns",
+ "100000",
+ "--until-ns",
+ "7000000000"
+]

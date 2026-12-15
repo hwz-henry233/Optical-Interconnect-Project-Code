@@ -1,0 +1,74 @@
+[
+  {
+    "tasks": 1,
+    "iteration_ns": 758.4,
+    "send_bytes": 8192,
+    "dependency_checks": "pass",
+    "serial_gpu_checks": "pass",
+    "expected_ns": 755.36,
+    "error_percent": 0.4024571065452287,
+    "size_bytes": 8192,
+    "frame_bytes": 1024,
+    "status": "PASS"
+  },
+  {
+    "tasks": 1,
+    "iteration_ns": 758.4,
+    "send_bytes": 8192,
+    "dependency_checks": "pass",
+    "serial_gpu_checks": "pass",
+    "expected_ns": 755.36,
+    "error_percent": 0.4024571065452287,
+    "size_bytes": 8192,
+    "frame_bytes": 8192,
+    "status": "PASS"
+  },
+  {
+    "tasks": 1,
+    "iteration_ns": 758.4,
+    "send_bytes": 8192,
+    "dependency_checks": "pass",
+    "serial_gpu_checks": "pass",
+    "expected_ns": 755.36,
+    "error_percent": 0.4024571065452287,
+    "size_bytes": 8192,
+    "frame_bytes": 65536,
+    "status": "PASS"
+  },
+  {
+    "tasks": 1,
+    "iteration_ns": 83989.12,
+    "send_bytes": 1048576,
+    "dependency_checks": "pass",
+    "serial_gpu_checks": "pass",
+    "expected_ns": 83986.08,
+    "error_percent": 0.003619647446329033,
+    "size_bytes": 1048576,
+    "frame_bytes": 1024,
+    "status": "PASS"
+  },
+  {
+    "tasks": 1,
+    "iteration_ns": 83989.12,
+    "send_bytes": 1048576,
+    "dependency_checks": "pass",
+    "serial_gpu_checks": "pass",
+    "expected_ns": 83986.08,
+    "error_percent": 0.003619647446329033,
+    "size_bytes": 1048576,
+    "frame_bytes": 8192,
+    "status": "PASS"
+  },
+  {
+    "tasks": 1,
+    "iteration_ns": 83989.12,
+    "send_bytes": 1048576,
+    "dependency_checks": "pass",
+    "serial_gpu_checks": "pass",
+    "expected_ns": 83986.08,
+    "error_percent": 0.003619647446329033,
+    "size_bytes": 1048576,
+    "frame_bytes": 65536,
+    "status": "PASS"
+  }
+]

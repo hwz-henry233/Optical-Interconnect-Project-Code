@@ -1,0 +1,38 @@
+[
+  {
+    "tasks": 20000,
+    "iteration_ns": 5203495454.68,
+    "send_bytes": 370810949120,
+    "dependency_checks": "pass",
+    "serial_gpu_checks": "pass",
+    "algorithm": "ring",
+    "mode": "electrical",
+    "ports_per_GPU": 1,
+    "port_Gbps": 800,
+    "buffer_per_queue_bytes": 786432,
+    "configured_queue_bytes_per_GPU": 3145728,
+    "frame_bytes": 65536,
+    "hold_ns": 0,
+    "recovery_ns": 0,
+    "graph_sha256": "a304889a0da35883330eeac39b235ab6aa024431ab2e237280ee01507de12521",
+    "wall_seconds": 11.039836254989496
+  },
+  {
+    "tasks": 14880,
+    "iteration_ns": 5176164369.64,
+    "send_bytes": 370810949120,
+    "dependency_checks": "pass",
+    "serial_gpu_checks": "pass",
+    "algorithm": "halving_doubling",
+    "mode": "electrical",
+    "ports_per_GPU": 1,
+    "port_Gbps": 800,
+    "buffer_per_queue_bytes": 786432,
+    "configured_queue_bytes_per_GPU": 3145728,
+    "frame_bytes": 65536,
+    "hold_ns": 0,
+    "recovery_ns": 0,
+    "graph_sha256": "d5755823fd4d97e22c51f464be0d3cbfdb53da151b59316daae4248994506736",
+    "wall_seconds": 10.47312654700363
+  }
+]

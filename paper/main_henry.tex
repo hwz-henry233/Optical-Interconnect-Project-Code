@@ -1,0 +1,30 @@
+\documentclass[conference,10pt,letterpaper]{IEEEtran}
+% Henry's full report. shared/*.tex is identical in main_shared.tex; henry/*.tex is Henry's own part.
+% "% src:" comments name the file under work/ that each number comes from.
+\input{shared/preamble}
+
+\begin{document}
+\title{\papertitle}
+\author{\IEEEauthorblockN{Hongwei (Henry) Zhang}
+\IEEEauthorblockA{ELEN E6488 Optical Interconnects, Columbia University\\Team project with Gary Guan}}
+\maketitle
+
+\begin{abstract}
+\input{shared/abstract_opening}
+\input{henry/abstract}
+\end{abstract}
+
+\input{shared/introduction}
+\input{henry/contributions}
+\input{henry/design}
+\input{henry/methodology}
+\input{henry/results}
+\input{henry/limitations}
+\input{shared/related_work}
+\input{shared/conclusion}
+\input{henry/author_contributions}
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{shared/refs}
+\end{document}

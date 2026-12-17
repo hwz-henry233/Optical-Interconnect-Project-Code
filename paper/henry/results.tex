@@ -50,7 +50,7 @@ The optical designs draw 55--67\% less network power than the electrical switch,
   \label{fig:energy}
 \end{figure}
 
-\textbf{Break-even slowdown.} The network draws only 3--17\% of total node-plus-network power here, so a small loss of time cancels a large cut in network power.
+\textbf{Break-even slowdown.} The network draws only 3--17\% of total node-plus-network power here because a small loss of time cancels a large cut in network power.
 Fig.~\ref{fig:energy} applies (\ref{eq:xstar}) to B200-class nodes.
 Against our 32-GPU single switch (49.1 vs 19.3\,W per GPU for SiPh), $x^* = 1.6$\%. Against a 2-tier rail Clos at 1,024--2,048 GPUs (115.4 vs 18.5\,W), $x^* = 5.4$\%. Against the 3-tier rail fabric of Opus (258.4 vs 16.8\,W), $x^* = 13.4$\%.
 % src: energy_breakeven_by_fabric.csv (1.65, 13.39); (115.4-18.5)/(1787.5+18.5) = 5.37 %
@@ -78,7 +78,6 @@ Slow MEMS, \SI{30}{ms} & $-3.2$ to $-2.4$ (6/6) & $-1.5$ to $+1.8$ (2/6) & $+3.0
 \textbf{32-GPU outcome.} Table~\ref{tab:energy} combines the simulated slowdowns with node power.
 Only the \SI{10}{\micro s} switch saves energy reliably: by 2--3.5\% on A100- and H100-class GPUs and by at most 2\% on B200-class GPUs.
 Millisecond MEMS saves energy on A100-class GPUs, whose idle windows hide $\tau$, but costs up to 11.3\% (\SI{10}{ms}) and 15.3\% (\SI{30}{ms}) more on B200-class GPUs.
-Charging GPUs at TDP only, without the rest of the node, would roughly double the apparent savings.
 
 \textbf{Re-accounting of published savings.} We applied the same accounting to Opus~\cite{opus}, keeping its own network-power figures. Its 15--24$\times$ network-power cut becomes a 12--16\% energy cut at zero slowdown.
 At the slowdowns Opus reports, the energy change ranges from $-11.7$\% (128 H200 GPUs, \SI{100}{ms} switch) to $-1.9$\% (2,048 B200 GPUs, \SI{10}{ms}), and becomes $+2.8$\% for its 256-GPU MoE case at \SI{10}{ms}, which runs 22.5\% slower.
@@ -104,8 +103,7 @@ HD changes partners at every step and so depends more on switching: on B200-clas
 % src: steady_winners.csv (A100 @100 ms 0.4..1.5; base HD s=8 9.3/9.6/13.1; pp8 HD s=8 7.2..11.6)
 
 The mechanism is condition~(\ref{eq:window}). $\Wup$ and $\Wdown$ are compute times and shrink as GPUs get faster: for PP\,=\,4, $\Wdown$ falls from 591\,ms on A100-class to 73.9\,ms on B200-class GPUs, so less switching can be hidden.
-A deeper pipeline lengthens $\Wdown$ but also raises PP traffic, and with PP\,=\,8 the order of the regimes does not change.
-Faster GPUs thus need faster switches just to keep the same design at the same cost.
+With PP\,=\,8 the order of the regimes does not change.
 
 \subsection{Scale: radix decides the design}\label{sec:scale}
 
@@ -147,7 +145,6 @@ At 1,024--2,048 GPUs, isolated PP with switched DP is the best optical design, a
 It also saves 5.6--5.9\% of energy on H100-class and 1.2--2.0\% on B200-class GPUs, because the electrical fabric now needs two tiers and $x^*$ rises to 7.5\% and 5.4\%.
 Phase-planned sharing falls behind from 1,024 GPUs because only slow switches are large enough for it.
 Fixed fiber falls behind because each HD step can use only the lanes wired to that partner, which makes its slowdown 2--3 times that of isolated PP at 1,024--2,048 GPUs; at 8,192 GPUs (DP\,=\,128) it needs 7 partners but has only 6 lanes.
-Beyond 2,048 GPUs the DP group outgrows 32 ports and isolated PP falls back to MEMS.
 Strong scaling also shrinks compute per GPU, so network time grows even for the electrical fabric (to 5.1\% of the iteration on H100-class and 15.0\% on B200-class GPUs at 8,192 GPUs), and every optical shortfall weighs more.
 % src: scale_feasible_best.csv electrical_exposed_pct at 8192: 5.1 / 15.0; 07 README (mechanisms)
 
@@ -204,10 +201,16 @@ $\tau$ & 256 GPUs & 1,024 GPUs & 4,096 GPUs\\
 \end{table}
 
 Table~\ref{tab:taun} drops the radix rule to separate switching speed from radix.
-Along $\tau$ at 1,024 GPUs, the best design moves from greedy sharing to isolated PP to phase planning and, on B200-class GPUs at \SI{50}{ms}, to fixed fiber.
-Along $N$ at \SI{10}{ms}, phase planning wins up to 1,024 GPUs and isolated PP at 4,096 GPUs ($+4.9$\% vs $+5.4$\%), because DP time grows faster than the phase windows.
+The trends follow from how often each design reconfigures and whether idle time hides it.
+\textbf{Along $\tau$}, greedy sharing reconfigures on demand (over 180,000 times in two iterations at 1,024 GPUs) and pays only at microsecond speed.
+Isolated PP switches only DP lanes, between HD steps (12,800 times), and tolerates \SI{1}{ms}.
+Phase planning switches only at the two phase boundaries (1,472 times), which the idle windows of condition~(\ref{eq:window}) hide up to \SI{10}{ms}.
+Fixed fiber never switches and wins once $\tau$ exceeds these windows, first on B200-class GPUs, whose windows are shortest.
+\textbf{Along $N$}, compute per GPU shrinks (Section~\ref{sec:scale}) but DP traffic per GPU does not, and HD needs more partners ($\log_2 d$: 2 to 6).
+Like fixed fiber, phase planning keeps its DP circuits during the all-reduce, so each step gets only the lanes wired to its partner; switched DP gives every step all of them.
+At \SI{10}{ms} phase planning thus rises from $+0.6$\% to $+5.4$\% and isolated PP only from $+0.9$\% to $+4.9$\%; at \SI{50}{ms} the many per-step reconfigurations of isolated PP cost too much, and phase planning wins at every size.
 Isolation itself is cheap: at 1,024 H100-class GPUs it costs 0.6 points against a hypothetical 128-port \SI{10}{\micro s} greedy switch ($+1.2$\% vs $+0.6$\%).
-The most useful device improvement would therefore be more ports at microsecond speed, which would let shared lanes win again at scale with HD.
+% src: 07 results/scale_all.jsonl (reconfigs; GPT-3 175B, HD, s=3)
 
 \subsection{Where optics loses: mixture of experts}\label{sec:moe}
 
@@ -230,7 +233,7 @@ Fixed hypercube wiring (relay) & $+24.0$ & $+61.2$ & $+58.3$\\
 % src: experiments/08_moe/results/moe_summary.csv
 \end{table}
 
-MoE adds an all-to-all among the 8 GPUs of each stage in every layer, forward and backward. Even on the electrical switch the network adds 11\% (H100) and 30\% (B200) to compute-only time.
+MoE adds an all-to-all among the 8 GPUs of each stage in every layer, forward and backward.
 Every optical design is slower and uses more energy (Table~\ref{tab:moe}), even with a \SI{1}{\micro s} switch, which is faster than any device in Table~\ref{tab:switch}.
 Three mechanisms explain the loss.
 First, a packet switch interleaves all seven destinations on one port, while a circuit fabric needs a permutation per plane that together cover all seven peers. The greedy controller fills lanes destination by destination and does not find this pattern; at \SI{1}{\micro s} it reconfigured 2.3 million times in two iterations.
@@ -262,4 +265,3 @@ MoE all-to-all & none: keep the packet switch & time $+5.5$ to $+61$\\
 
 Table~\ref{tab:guide} collects the outcomes.
 Three quantities decide between sharing and isolation: whether $\tau$ fits the idle windows, whether a switch with that $\tau$ has enough ports, and whether the collective changes partners at all.
-Energy then follows from the slowdown and from the number of electrical tiers that the optics replaces.

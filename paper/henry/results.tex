@@ -1,6 +1,8 @@
 % =====================================================================================
 \section{Experimental Results and Analysis}\label{sec:results}
 % =====================================================================================
+We call the designs of Table~\ref{tab:designs} greedy sharing, phase planning, isolated PP (always with switched DP) and fixed fiber.
+
 \subsection{Starting point: three regimes at 32 GPUs}\label{sec:main}
 
 \begin{figure}[t]
@@ -12,7 +14,7 @@
 \end{figure}
 
 This section builds on the team's 32-GPU comparison, which is G.~Guan's part of the project (Fig.~\ref{fig:main}).
-On B200-class GPUs with ring all-reduce, greedy sharing matches the electrical switch at \SI{10}{\micro s} ($-0.4$\%), phase-planned sharing stays within $+1.3$\% to $+4.5$\% from 1 to \SI{30}{ms}, and at \SI{100}{ms} fixed fiber is best ($+9.3$\% vs $+17.7$\% for phase planning).
+On B200-class GPUs with ring all-reduce, greedy sharing matches the electrical switch at \SI{10}{\micro s} ($-0.4$\%), phase planning stays within $+1.3$\% to $+4.5$\% from 1 to \SI{30}{ms}, and at \SI{100}{ms} fixed fiber is best ($+9.3$\% vs $+17.7$\% for phase planning).
 % src: steady_winners.csv base/ring/s=8
 Over all 126 cases, greedy sharing wins 30 of 36 at $\tau \le \SI{100}{\micro s}$, phase planning 67 of 72 at 1--\SI{30}{ms}, and fixed fiber 14 of 18 at \SI{100}{ms}.
 % src: 06 results/steady_summary.json; steady_winners.csv
@@ -54,9 +56,8 @@ The optical designs draw 55--67\% less network power than the electrical switch,
 Fig.~\ref{fig:energy} applies (\ref{eq:xstar}) to B200-class nodes.
 Against our 32-GPU single switch (49.1 vs 19.3\,W per GPU for SiPh), $x^* = 1.6$\%. Against a 2-tier rail Clos at 1,024--2,048 GPUs (115.4 vs 18.5\,W), $x^* = 5.4$\%. Against the 3-tier rail fabric of Opus (258.4 vs 16.8\,W), $x^* = 13.4$\%.
 % src: energy_breakeven_by_fabric.csv (1.65, 13.39); (115.4-18.5)/(1787.5+18.5) = 5.37 %
-On A100-class nodes the 32-GPU value rises to 3.6\%, because the network is a larger share of node power.
 % src: energy_breakeven_by_fabric.csv (SiPh A100 3.58)
-The least certain inputs do not change this picture: varying SiPh driver power from 2 to 30\,W per plane, packet-switch power from 400 to 700\,W, or module power from 14 to 17\,W moves the single-switch $x^*$ only between 1.4\% and 1.9\%.
+Varying the least certain inputs (SiPh driver, packet-switch and module power) moves the single-switch $x^*$ only between 1.4\% and 1.9\%.
 % src: scripts/check_numbers.py, "x* input sensitivity"
 
 \begin{table}[t]
@@ -116,12 +117,13 @@ With PP\,=\,8 the order of the regimes does not change.
   \label{fig:scale}
 \end{figure*}
 
+In short, which design wins at scale depends on the collective: with HD, isolated PP is best at 1,024--2,048 GPUs; with ring, phase planning leads at 1,024 GPUs and fixed fiber from 4,096 GPUs.
 Thousands of GPUs meet a constraint that 32 GPUs do not: switch radix (Fig.~\ref{fig:scale}, left).
 Shared lanes need $N/8$ ports per plane, which outgrows the 32-port SiPh switch beyond 256 GPUs and every single-stage switch in Table~\ref{tab:switch} beyond 3,072 GPUs.
 Isolated PP needs only the DP group, so the 32-port switch suffices up to 2,048 GPUs for GPT-3 175B and up to 8,192 GPUs for Megatron-1T.
 
 \begin{table}[t]
-\caption{GPT-3 175B with halving-doubling: slowdown (\%) of the best radix-feasible design, H100-class / B200-class}\label{tab:scale}
+\caption{GPT-3 175B with halving-doubling: slowdown (\%) of the best radix-feasible design, H100-class / B200-class. Bold: best optical design; isolated PP leads at 1,024--2,048 GPUs}\label{tab:scale}
 \centering\footnotesize
 \setlength{\tabcolsep}{2.2pt}
 \resizebox{\columnwidth}{!}{\begin{tabular}{@{}rrrrrr@{}}
@@ -141,9 +143,9 @@ GPUs & Fixed fiber & Isolated PP & Phase-planned & Elec.\ at opt.\ power & Energ
 \end{table}
 
 \textbf{GPT-3 175B with HD.} Table~\ref{tab:scale} and Fig.~\ref{fig:scale} (right) show the consequences.
-At 1,024--2,048 GPUs, isolated PP with switched DP is the best optical design, at $+1.2$\% to $+1.4$\% on H100-class and $+3.3$\% to $+4.1$\% on B200-class GPUs.
+At 1,024--2,048 GPUs, isolated PP is the best optical design, at $+1.2$\% to $+1.4$\% on H100-class and $+3.3$\% to $+4.1$\% on B200-class GPUs.
 It also saves 5.6--5.9\% of energy on H100-class and 1.2--2.0\% on B200-class GPUs, because the electrical fabric now needs two tiers and $x^*$ rises to 7.5\% and 5.4\%.
-Phase-planned sharing falls behind from 1,024 GPUs because only slow switches are large enough for it.
+Phase planning falls behind from 1,024 GPUs because only slow switches are large enough for it.
 Fixed fiber falls behind because each HD step can use only the lanes wired to that partner, which makes its slowdown 2--3 times that of isolated PP at 1,024--2,048 GPUs; at 8,192 GPUs (DP\,=\,128) it needs 7 partners but has only 6 lanes.
 Strong scaling also shrinks compute per GPU, so network time grows even for the electrical fabric (to 5.1\% of the iteration on H100-class and 15.0\% on B200-class GPUs at 8,192 GPUs), and every optical shortfall weighs more.
 % src: scale_feasible_best.csv electrical_exposed_pct at 8192: 5.1 / 15.0; 07 README (mechanisms)
@@ -152,13 +154,13 @@ Strong scaling also shrinks compute per GPU, so network time grows even for the 
 The throttled Clos is about level with the best optical design at 256--512 GPUs, where one tier still affords 300\,Gb/s per GPU. From 1,024 to 8,192 GPUs, at 128\,Gb/s, it is 6.5--32\% slower than the full-rate Clos on H100-class and 18--82\% slower on B200-class GPUs, far behind optics.
 
 \begin{table}[t]
-\caption{GPT-3 175B, each optical fabric with its better collective: slowdown (\%) vs the electrical Clos with its better collective, H100-class / B200-class}\label{tab:ring}
+\caption{GPT-3 175B, each optical fabric with its better collective: slowdown (\%) vs the electrical Clos with its better collective, H100-class / B200-class. Bold: best optical design; fixed fiber leads from 4,096 GPUs}\label{tab:ring}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}rrrrr@{}}
 \toprule
- & Phase-planned & Isolated PP & Fixed fiber & Energy of\\
-GPUs & (ring) & + switched DP (HD) & (ring) & the fastest\\
+ & Phase planning & Isolated PP & Fixed fiber & Energy of\\
+GPUs & (ring) & (HD) & (ring) & the fastest\\
 \midrule
 1,024 & \textbf{0.7/1.7} & 1.2/3.3 & 1.4/3.6 & $-6.0$/$-3.2$\\
 2,048 & \textbf{1.3}/4.5 & 1.4/\textbf{4.1} & 1.9/4.8 & $-5.9$/$-1.2$\\
@@ -171,9 +173,9 @@ GPUs & (ring) & + switched DP (HD) & (ring) & the fastest\\
 
 \textbf{Free choice of collective.} The ranking above is for HD. With ring all-reduce the DP partners never change, so fixed fiber already has the right circuits and isolated PP has nothing to switch.
 Table~\ref{tab:ring} therefore lets every fabric use its better collective, with additional ring runs at 2,048--8,192 GPUs.
-The electrical Clos is slightly faster with HD, and isolated PP with switched DP also prefers HD; fixed fiber and phase planning prefer ring.
-At 1,024 GPUs phase-planned sharing on \SI{10}{ms} MEMS is now ahead, and at 2,048 GPUs the two approaches are within 0.4 points of each other.
-From 4,096 GPUs, where no switch in Table~\ref{tab:switch} spans a whole rail, fixed fiber with ring all-reduce is the best optical design. Its slowdown is less than 60\% of that of isolated PP with switched DP, and it needs no switch at all.
+The electrical Clos is slightly faster with HD, and isolated PP also prefers HD; fixed fiber and phase planning prefer ring.
+At 1,024 GPUs phase planning on \SI{10}{ms} MEMS is now ahead, and at 2,048 GPUs the two approaches are within 0.4 points of each other.
+From 4,096 GPUs, where no switch in Table~\ref{tab:switch} spans a whole rail, fixed fiber with ring all-reduce is the best optical design. Its slowdown is less than 60\% of that of isolated PP, and it needs no switch at all.
 For this model, isolating PP is thus still the right choice at the largest scales, but adapting DP connectivity there only pays for collectives that change partners.
 
 \textbf{Megatron-1T.} With PP\,=\,32 the DP group stays at 32 or below up to 8,192 GPUs, so isolated PP keeps the fast SiPh switch and costs 2.0--2.1\% (H100) and 5.2--5.5\% (B200) at 4,096--8,192 GPUs with HD.
@@ -202,15 +204,19 @@ $\tau$ & 256 GPUs & 1,024 GPUs & 4,096 GPUs\\
 
 Table~\ref{tab:taun} drops the radix rule to separate switching speed from radix.
 The trends follow from how often each design reconfigures and whether idle time hides it.
-\textbf{Along $\tau$}, greedy sharing reconfigures on demand (over 180,000 times in two iterations at 1,024 GPUs) and pays only at microsecond speed.
-Isolated PP switches only DP lanes, between HD steps (12,800 times), and tolerates \SI{1}{ms}.
-Phase planning switches only at the two phase boundaries (1,472 times), which the idle windows of condition~(\ref{eq:window}) hide up to \SI{10}{ms}.
-Fixed fiber never switches and wins once $\tau$ exceeds these windows, first on B200-class GPUs, whose windows are shortest.
-\textbf{Along $N$}, compute per GPU shrinks (Section~\ref{sec:scale}) but DP traffic per GPU does not, and HD needs more partners ($\log_2 d$: 2 to 6).
-Like fixed fiber, phase planning keeps its DP circuits during the all-reduce, so each step gets only the lanes wired to its partner; switched DP gives every step all of them.
-At \SI{10}{ms} phase planning thus rises from $+0.6$\% to $+5.4$\% and isolated PP only from $+0.9$\% to $+4.9$\%; at \SI{50}{ms} the many per-step reconfigurations of isolated PP cost too much, and phase planning wins at every size.
+
+\textbf{Along $\tau$}, each design switches far less often than the one before it.
+Greedy sharing reconfigures on demand and pays only with microsecond switches.
+Isolated PP switches only DP lanes, between HD steps, and tolerates \SI{1}{ms}.
+Phase planning switches only at the two phase boundaries, which the idle windows of condition~(\ref{eq:window}) hide up to \SI{10}{ms}.
+Fixed fiber never switches and wins once $\tau$ exceeds even these windows, first on B200-class GPUs, whose windows are shortest.
+
+\textbf{Along $N$}, compute per GPU shrinks (Section~\ref{sec:scale}) but DP traffic per GPU does not, and HD needs more partners.
+Phase planning keeps its DP circuits during the all-reduce, so each step gets only the lanes wired to its partner; isolated PP gives every step all of them.
+At \SI{10}{ms}, from 256 to 4,096 GPUs, phase planning thus rises from $+0.6$\% to $+5.4$\% but isolated PP only to $+4.9$\%.
+At \SI{50}{ms} isolated PP switches too often, and phase planning wins at every size.
 Isolation itself is cheap: at 1,024 H100-class GPUs it costs 0.6 points against a hypothetical 128-port \SI{10}{\micro s} greedy switch ($+1.2$\% vs $+0.6$\%).
-% src: 07 results/scale_all.jsonl (reconfigs; GPT-3 175B, HD, s=3)
+% src: 07 results/scale_all.jsonl, scale_tau_sensitivity.csv (GPT-3 175B, HD, s=3)
 
 \subsection{Where optics loses: mixture of experts}\label{sec:moe}
 
@@ -224,7 +230,7 @@ Design & H100 & B200 & Energy (B200)\\
 \midrule
 Greedy sharing, $\tau = \SI{1}{\micro s}$ & $+5.5$ & $+16.8$ & $+14.9$\\
 Greedy sharing, $\tau = \SI{10}{\micro s}$ & $+7.2$ & $+19.6$ & $+17.7$\\
-Isolated PP + switched DP, \SI{10}{\micro s} & $+13.8$ & $+22.1$ & $+20.1$\\
+Isolated PP, \SI{10}{\micro s} & $+13.8$ & $+22.1$ & $+20.1$\\
 Greedy sharing, $\tau = \SI{100}{\micro s}$ & $+15.3$ & $+36.8$ & $+34.6$\\
 Phase-planned, \SI{10}{ms} MEMS (relay) & $+23.2$ & $+57.7$ & $+55.4$\\
 Fixed hypercube wiring (relay) & $+24.0$ & $+61.2$ & $+58.3$\\
@@ -255,7 +261,7 @@ Situation & Best optical design & Cost or gain\\
 32 GPUs, 1--\SI{30}{ms} & phase-planned & time $+0.1$ to $+17$\\
 32 GPUs, \SI{100}{ms} & fixed fiber (14 of 18 cases) & time $+0.4$ to $+24$\\
 1,024 GPUs & phase-planned, ring & time $+0.7$/$+1.7$, energy $-6.0$/$-3.2$\\
-2,048 GPUs & isolated PP + switched DP, HD, or phase-planned, ring & time $+1.3$/$+4.1$, energy $-5.9$/$-1.2$\\
+2,048 GPUs & isolated PP, HD, or phase planning, ring & time $+1.3$/$+4.1$, energy $-5.9$/$-1.2$\\
 4,096--8,192 GPUs & fixed fiber, ring & time $+2.8$ to $+3.9$/ $+6.6$ to $+9.0$\\
 MoE all-to-all & none: keep the packet switch & time $+5.5$ to $+61$\\
 \bottomrule
